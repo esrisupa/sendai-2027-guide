@@ -1,0 +1,351 @@
+window.TRAVEL_GUIDE_DATA = {
+  "tripTitle": "Sendai & Nikko 2027",
+  "tripSubtitle": "Winter Pocket Travel Guide",
+  "places": [
+    {
+      "id": "nikko-toshogu",
+      "area": "Nikko",
+      "title": "Nikko Toshogu Shrine",
+      "subtitle": "UNESCO World Heritage • Tokugawa Ieyasu",
+      "duration": "1.5 – 2 hrs",
+      "plannedTotal": 7,
+      "cover": "Nikko_Toshogu/cover.jpg",
+      "mapImage": "Nikko_Toshogu/map.jpg",
+      "cards": [
+        {
+          "number": "01",
+          "shortLabel": "Overview",
+          "title": "Overview & Walking Route",
+          "time": "1.5 – 2 hrs",
+          "image": "Nikko_Toshogu/01_Overview_Route.jpg"
+        },
+        {
+          "number": "02",
+          "shortLabel": "Pagoda",
+          "title": "Five-Story Pagoda",
+          "time": "5 – 10 min",
+          "image": "Nikko_Toshogu/02_Five_Story_Pagoda.jpg"
+        },
+        {
+          "number": "03",
+          "shortLabel": "Monkeys",
+          "title": "Three Wise Monkeys",
+          "time": "10 – 15 min",
+          "image": "Nikko_Toshogu/03_Three_Wise_Monkeys.jpg"
+        },
+        {
+          "number": "04",
+          "shortLabel": "Yomeimon",
+          "title": "Yomeimon Gate",
+          "time": "15 – 20 min",
+          "image": "Nikko_Toshogu/04_Yomeimon_Gate.jpg"
+        },
+        {
+          "number": "05",
+          "shortLabel": "Nemuri-neko",
+          "title": "Nemuri-neko (Sleeping Cat)",
+          "time": "10 min",
+          "image": "Nikko_Toshogu/05_Nemuri_Neko.jpg"
+        },
+        {
+          "number": "06",
+          "shortLabel": "Okumiya",
+          "title": "Okumiya Tomb",
+          "time": "30 – 40 min",
+          "image": "Nikko_Toshogu/06_Okumiya_Tomb.jpg"
+        },
+        {
+          "number": "07",
+          "shortLabel": "Crying Dragon",
+          "title": "Honjido Crying Dragon",
+          "time": "15 – 20 min",
+          "image": "Nikko_Toshogu/07_Honjido_Crying_Dragon.jpg"
+        }
+      ]
+    },
+    {
+      "id": "kegon-falls",
+      "area": "Nikko",
+      "title": "Kegon Falls",
+      "subtitle": "97m Winter Waterfall • Oku-Nikko",
+      "duration": "45 – 60 min",
+      "plannedTotal": 3,
+      "cover": "Kegon_Falls/cover.jpg",
+      "cards": [
+        {
+          "number": "01",
+          "shortLabel": "Overview",
+          "title": "Overview & Walking Route",
+          "time": "45 – 60 min",
+          "image": "Kegon_Falls/01_Overview_Route.jpg"
+        },
+        {
+          "number": "02",
+          "shortLabel": "Upper Deck",
+          "title": "Upper View Deck",
+          "time": "10 – 15 min",
+          "image": "Kegon_Falls/02_Upper_View_Deck.jpg"
+        },
+        {
+          "number": "03",
+          "shortLabel": "Lower Basin",
+          "title": "Lower Basin Deck",
+          "time": "25 – 30 min",
+          "image": "Kegon_Falls/03_Lower_Basin_Deck.jpg"
+        }
+      ]
+    },
+    {
+      "id": "ginzan-onsen",
+      "area": "Yamagata",
+      "title": "Ginzan Onsen",
+      "subtitle": "Snowy Taisho-Era Hot Spring Town",
+      "duration": "1.5 – 2 hrs",
+      "plannedTotal": 4,
+      "cover": "Ginzan_Onsen/cover.jpg",
+      "cards": [
+        {
+          "number": "01",
+          "shortLabel": "Overview",
+          "title": "Overview & Walking Route",
+          "time": "1.5 – 2 hrs",
+          "image": "Ginzan_Onsen/01_Overview_Route.jpg"
+        },
+        {
+          "number": "02",
+          "shortLabel": "Main Street",
+          "title": "Taisho Main Street",
+          "time": "30 – 40 min",
+          "image": "Ginzan_Onsen/02_Taisho_Main_Street.jpg"
+        },
+        {
+          "number": "03",
+          "shortLabel": "Footbath",
+          "title": "Warashi-yu Footbath",
+          "time": "15 – 20 min",
+          "image": "Ginzan_Onsen/03_Warashi_Yu_Footbath.jpg"
+        },
+        {
+          "number": "04",
+          "shortLabel": "Shirogane Falls",
+          "title": "Shirogane Falls & Bridge",
+          "time": "20 – 25 min",
+          "image": "Ginzan_Onsen/04_Shirogane_Falls_Bridge.jpg"
+        }
+      ]
+    },
+    {
+      "id": "zao-onsen-ski",
+      "area": "Yamagata",
+      "title": "Zao Onsen Ski Resort",
+      "subtitle": "Powder Slopes, Snow Monsters & Sulfur Onsen",
+      "duration": "Half – Full Day",
+      "plannedTotal": 4,
+      "cover": "Zao_Onsen_Ski_Resort/cover.jpg",
+      "cards": [
+        {
+          "number": "01",
+          "shortLabel": "Overview",
+          "title": "Overview & Resort Route",
+          "time": "Half – Full Day",
+          "image": "Zao_Onsen_Ski_Resort/01_Overview_Route.jpg"
+        },
+        {
+          "number": "02",
+          "shortLabel": "Snow Monsters",
+          "title": "Ropeway & Snow Monsters",
+          "time": "45 – 60 min",
+          "image": "Zao_Onsen_Ski_Resort/02_Ropeway_Snow_Monsters.jpg"
+        },
+        {
+          "number": "03",
+          "shortLabel": "Ski Slopes",
+          "title": "Ski Slopes & Powder Runs",
+          "time": "2 – 4 hrs",
+          "image": "Zao_Onsen_Ski_Resort/03_Ski_Slopes_Powder_Runs.jpg"
+        },
+        {
+          "number": "04",
+          "shortLabel": "Sulfur Onsen",
+          "title": "Zao Sulfur Onsen",
+          "time": "30 – 45 min",
+          "image": "Zao_Onsen_Ski_Resort/04_Zao_Sulfur_Onsen.jpg"
+        }
+      ]
+    },
+    {
+      "id": "zuihoden",
+      "area": "Sendai",
+      "title": "Zuihoden Mausoleum",
+      "subtitle": "Date Masamune's Momoyama Forest Mausoleum",
+      "duration": "50 – 65 min",
+      "plannedTotal": 5,
+      "cover": "Zuihoden/cover.jpg",
+      "mapImage": "Zuihoden/map.jpg",
+      "cards": [
+        {
+          "number": "01",
+          "shortLabel": "Overview",
+          "title": "Overview & Walking Route",
+          "time": "50 – 65 min",
+          "image": "Zuihoden/01_Overview_Route.jpg"
+        },
+        {
+          "number": "02",
+          "shortLabel": "Cedar Stairs",
+          "title": "Cedar Stairs & Nehammon Gate",
+          "time": "5 – 10 min",
+          "image": "Zuihoden/02_Cedar_Stairs_Nehammon.jpg"
+        },
+        {
+          "number": "03",
+          "shortLabel": "Main Hall",
+          "title": "Zuihoden Main Hall",
+          "time": "20 – 25 min",
+          "image": "Zuihoden/03_Zuihoden_Main_Hall.jpg"
+        },
+        {
+          "number": "04",
+          "shortLabel": "Museum",
+          "title": "Zuihoden Museum",
+          "time": "15 – 20 min",
+          "image": "Zuihoden/04_Zuihoden_Museum.jpg"
+        },
+        {
+          "number": "05",
+          "shortLabel": "Kansenden",
+          "title": "Kansenden & Zennoden",
+          "time": "15 – 20 min",
+          "image": "Zuihoden/05_Kansenden_Zennoden.jpg"
+        }
+      ]
+    },
+    {
+      "id": "aoba-castle",
+      "area": "Sendai",
+      "title": "Aoba Castle",
+      "subtitle": "Sendai Castle Ruins & Masamune Statue",
+      "duration": "45 – 60 min",
+      "plannedTotal": 4,
+      "cover": "Aoba_Castle/cover.jpg",
+      "cards": [
+        {
+          "number": "01",
+          "shortLabel": "Overview",
+          "title": "Overview & Walking Route",
+          "time": "45 – 60 min",
+          "image": "Aoba_Castle/01_Overview_Route.jpg"
+        },
+        {
+          "number": "02",
+          "shortLabel": "Statue",
+          "title": "Date Masamune Statue",
+          "time": "15 – 20 min",
+          "image": "Aoba_Castle/02_Date_Masamune_Statue.jpg"
+        },
+        {
+          "number": "03",
+          "shortLabel": "Museum & VR",
+          "title": "Castle Museum & VR",
+          "time": "20 – 30 min",
+          "image": "Aoba_Castle/03_Castle_Museum_VR.jpg"
+        },
+        {
+          "number": "04",
+          "shortLabel": "Gokoku Shrine",
+          "title": "Gokoku Shrine",
+          "time": "10 – 15 min",
+          "image": "Aoba_Castle/04_Gokoku_Shrine.jpg"
+        }
+      ]
+    },
+    {
+      "id": "zao-fox-village",
+      "area": "Miyagi",
+      "title": "Zao Fox Village",
+      "subtitle": "100+ Fluffy Winter Foxes in Shiroishi",
+      "duration": "1 – 1.5 hrs",
+      "plannedTotal": 4,
+      "cover": "Zao_Fox_Village/cover.jpg",
+      "cards": [
+        {
+          "number": "01",
+          "shortLabel": "Overview",
+          "title": "Overview & Walking Route",
+          "time": "1 – 1.5 hrs",
+          "image": "Zao_Fox_Village/01_Overview_Route.jpg"
+        },
+        {
+          "number": "02",
+          "shortLabel": "Fox Forest",
+          "title": "Free-Roaming Fox Forest",
+          "time": "25 – 30 min",
+          "image": "Zao_Fox_Village/02_Free_Roaming_Fox_Forest.jpg"
+        },
+        {
+          "number": "03",
+          "shortLabel": "Torii & Deck",
+          "title": "Torii & Feeding Deck",
+          "time": "20 – 25 min",
+          "image": "Zao_Fox_Village/03_Torii_Feeding_Deck.jpg"
+        },
+        {
+          "number": "04",
+          "shortLabel": "Fox Holding",
+          "title": "Fox Holding Session",
+          "time": "15 – 20 min",
+          "image": "Zao_Fox_Village/04_Fox_Holding_Session.jpg"
+        }
+      ]
+    },
+    {
+      "id": "shiroishi-castle",
+      "area": "Miyagi",
+      "title": "Shiroishi Castle",
+      "subtitle": "Authentic Wooden Keep of Katakura Kojuro",
+      "duration": "1 – 1.5 hrs",
+      "plannedTotal": 4,
+      "cover": "Shiroishi_Castle/cover.jpg",
+      "cards": [
+        {
+          "number": "01",
+          "shortLabel": "Overview",
+          "title": "Overview & Walking Route",
+          "time": "1 – 1.5 hrs",
+          "image": "Shiroishi_Castle/01_Overview_Route.jpg"
+        },
+        {
+          "number": "02",
+          "shortLabel": "Main Keep",
+          "title": "Wooden Main Keep",
+          "time": "20 – 25 min",
+          "image": "Shiroishi_Castle/02_Wooden_Main_Keep.jpg"
+        },
+        {
+          "number": "03",
+          "shortLabel": "Museum & Armor",
+          "title": "History Museum & Armor",
+          "time": "20 – 25 min",
+          "image": "Shiroishi_Castle/03_History_Museum_Armor.jpg"
+        },
+        {
+          "number": "04",
+          "shortLabel": "Sumaru House",
+          "title": "Sumaru Samurai House",
+          "time": "15 – 20 min",
+          "image": "Shiroishi_Castle/04_Sumaru_Samurai_House.jpg"
+        }
+      ]
+    },
+    {
+      "id": "asakusa",
+      "area": "Tokyo",
+      "title": "Asakusa District",
+      "subtitle": "Senso-ji, Street Food & Sumida Skytree Views",
+      "duration": "2.5 – 3.5 hrs",
+      "plannedTotal": 6,
+      "cover": "",
+      "cards": []
+    }
+  ]
+};

@@ -1,0 +1,18 @@
+{
+  "name": "Sendai & Nikko 2027 Pocket Guide",
+  "short_name": "Japan Guide",
+  "description": "Personal winter travel guide cards for Sendai & Nikko",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF5EA",
+  "theme_color": "#FAF5EA",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -306,6 +306,34 @@ html, body {
   padding: 10px 12px;
   background: rgba(28, 22, 19, 0.92);
   border-bottom: 1px solid rgba(255, 251, 242, 0.1);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.viewer.is-immersive .viewer-header {
+  position: absolute;
+  top: var(--safe-top);
+  left: 0;
+  right: 0;
+  z-index: 10;
+  transform: translateY(-120%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.viewer.is-immersive .jump-bar {
+  position: absolute;
+  bottom: var(--safe-bottom);
+  left: 0;
+  right: 0;
+  z-index: 10;
+  transform: translateY(120%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.viewer.is-immersive .nav-arrow {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .viewer-actions {
@@ -402,7 +430,7 @@ html, body {
 .viewer-stage.is-zoomed .card-frame {
   height: auto;
   width: auto;
-  padding: 16px;
+  padding: 0;
 }
 
 .card-image {
@@ -421,7 +449,41 @@ html, body {
   max-height: none;
   max-width: none;
   width: min(175vw, 900px);
-  border-radius: 10px;
+  border-radius: 0;
+}
+
+/* Mobile Fit-Width Mode: Full edge-to-edge width for larger, easier-to-read card text */
+@media (max-width: 640px) {
+  .viewer-stage {
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    align-items: flex-start;
+    justify-content: center;
+  }
+
+  .card-frame {
+    height: auto;
+    min-height: 100%;
+    padding: 0;
+    align-items: flex-start;
+  }
+
+  .card-image {
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    max-height: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .nav-arrow {
+    position: fixed;
+    width: 34px;
+    height: 46px;
+    background: rgba(28, 22, 19, 0.34);
+  }
 }
 
 /* Prev/Next overlay arrows (great on desktop & optional tap on mobile) */

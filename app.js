@@ -5,14 +5,11 @@
     activePlace: null,
     activeIndex: 0,
     isMapOpen: false,
-    isImmersive: false,
     isZoomed: false,
     touchStartX: 0,
     touchStartY: 0,
     touchDeltaX: 0,
-    touchMoved: false,
-    lastTapTime: 0,
-    singleTapTimer: null
+    lastTapTime: 0
   };
 
   const els = {
@@ -130,7 +127,6 @@
     state.activePlace = place;
     state.activeIndex = Math.max(0, Math.min(index, place.cards.length - 1));
     state.isMapOpen = false;
-    setImmersive(false);
     setZoom(false);
 
     els.viewerPlaceTitle.textContent = place.title;
@@ -152,7 +148,6 @@
   function closeViewer(clearHash = true) {
     state.activePlace = null;
     state.isMapOpen = false;
-    setImmersive(false);
     setZoom(false);
     els.mapBtn.classList.remove('active');
     els.viewer.classList.add('hidden');
@@ -190,7 +185,6 @@
     els.cardImage.src = card.image;
     els.cardImage.alt = `${place.title} — ${card.title}`;
 
-    els.stage.scrollTop = 0;
     const total = String(place.cards.length).padStart(2, '0');
     els.viewerCardCounter.textContent = `${card.number} / ${total} • ${card.title}`;
 
@@ -248,11 +242,6 @@
     renderActiveCard();
   }
 
-  function setImmersive(immersive) {
-    state.isImmersive = immersive;
-    els.viewer.classList.toggle('is-immersive', immersive);
-  }
-
   function setZoom(zoomed) {
     state.isZoomed = zoomed;
     els.stage.classList.toggle('is-zoomed', zoomed);
@@ -299,7 +288,7 @@
     });
 
     try {
-      const cache = await caches.open('sendai-guide-v2');
+      const cache = await caches.open('sendai-guide-v3');
       await cache.addAll([...new Set(urls)]);
       els.offlineBtn.classList.add('is-ready');
       els.offlineLabel.textContent = 'Offline Ready ✓';
@@ -320,22 +309,19 @@
   els.zoomBtn.addEventListener('click', () => setZoom(!state.isZoomed));
   els.offlineBtn.addEventListener('click', saveAllOffline);
 
-  // Touch swipe & single-tap fullscreen / double-tap zoom
+  // Touch swipe & double-tap zoom
   els.stage.addEventListener('touchstart', (e) => {
     if (e.touches.length !== 1) return;
     state.touchStartX = e.touches[0].clientX;
     state.touchStartY = e.touches[0].clientY;
     state.touchDeltaX = 0;
-    state.touchMoved = false;
   }, { passive: true });
 
   els.stage.addEventListener('touchmove', (e) => {
-    if (e.touches.length !== 1) return;
+    if (state.isZoomed || e.touches.length !== 1) return;
     const dx = e.touches[0].clientX - state.touchStartX;
     const dy = e.touches[0].clientY - state.touchStartY;
-    if (Math.abs(dx) > 8 || Math.abs(dy) > 8) state.touchMoved = true;
-    if (state.isZoomed || state.isMapOpen) return;
-    if (Math.abs(dx) > Math.abs(dy) * 1.35 && Math.abs(dx) > 14) {
+    if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 10) {
       state.touchDeltaX = dx;
       els.cardFrame.style.transition = 'none';
       els.cardFrame.style.transform = `translateX(${dx * 0.35}px)`;
@@ -345,25 +331,16 @@
   els.stage.addEventListener('touchend', () => {
     els.cardFrame.style.transition = '';
     els.cardFrame.style.transform = '';
-    if (!state.isZoomed && !state.isMapOpen && Math.abs(state.touchDeltaX) > 48) {
+    if (!state.isZoomed && Math.abs(state.touchDeltaX) > 45) {
       stepCard(state.touchDeltaX < 0 ? 1 : -1);
     }
     state.touchDeltaX = 0;
   });
 
   els.cardImage.addEventListener('click', () => {
-    if (state.touchMoved) {
-      state.touchMoved = false;
-      return;
-    }
     const now = Date.now();
-    if (now - state.lastTapTime < 260) {
-      clearTimeout(state.singleTapTimer);
+    if (now - state.lastTapTime < 280) {
       setZoom(!state.isZoomed);
-    } else {
-      state.singleTapTimer = setTimeout(() => {
-        if (!state.isZoomed) setImmersive(!state.isImmersive);
-      }, 240);
     }
     state.lastTapTime = now;
   });

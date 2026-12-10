@@ -228,6 +228,7 @@ window.TRAVEL_GUIDE_DATA = {
       "duration": "45 – 60 min",
       "plannedTotal": 4,
       "cover": "Aoba_Castle/cover.jpg",
+      "mapImage": "Aoba_Castle/map.jpg",
       "cards": [
         {
           "number": "01",
@@ -306,6 +307,7 @@ window.TRAVEL_GUIDE_DATA = {
       "duration": "1 – 1.5 hrs",
       "plannedTotal": 4,
       "cover": "Shiroishi_Castle/cover.jpg",
+      "mapImage": "Shiroishi_Castle/map.jpg",
       "cards": [
         {
           "number": "01",
@@ -344,8 +346,52 @@ window.TRAVEL_GUIDE_DATA = {
       "subtitle": "Senso-ji, Street Food & Sumida Skytree Views",
       "duration": "2.5 – 3.5 hrs",
       "plannedTotal": 6,
-      "cover": "",
-      "cards": []
+      "cover": "Asakusa/cover.jpg",
+      "mapImage": "Asakusa/map.jpg",
+      "cards": [
+        {
+          "number": "01",
+          "shortLabel": "Overview",
+          "title": "Overview & Walking Loop",
+          "time": "2.5 – 3.5 hrs",
+          "image": "Asakusa/01_Overview_Route.jpg"
+        },
+        {
+          "number": "02",
+          "shortLabel": "Kaminarimon",
+          "title": "Kaminarimon & Nakamise",
+          "time": "25 – 30 min",
+          "image": "Asakusa/02_Kaminarimon_Nakamise.jpg"
+        },
+        {
+          "number": "03",
+          "shortLabel": "Street Food",
+          "title": "Asakusa Street Food",
+          "time": "25 – 35 min",
+          "image": "Asakusa/03_Asakusa_Street_Food.jpg"
+        },
+        {
+          "number": "04",
+          "shortLabel": "Senso-ji",
+          "title": "Senso-ji Temple",
+          "time": "30 – 40 min",
+          "image": "Asakusa/04_Sensoji_Temple.jpg"
+        },
+        {
+          "number": "05",
+          "shortLabel": "Skytree View",
+          "title": "Sumida River & Skytree",
+          "time": "20 – 30 min",
+          "image": "Asakusa/05_Sumida_River_Skytree.jpg"
+        },
+        {
+          "number": "06",
+          "shortLabel": "8F Sky Deck",
+          "title": "8F Sky Deck & Side Alleys",
+          "time": "25 – 30 min",
+          "image": "Asakusa/06_Sky_Deck_Alleys.jpg"
+        }
+      ]
     }
   ]
 };

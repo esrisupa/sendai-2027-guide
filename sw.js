@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sendai-guide-v3';
+const CACHE_NAME = 'sendai-guide-v4';
 const CORE_ASSETS = [
   './',
   './index.html',

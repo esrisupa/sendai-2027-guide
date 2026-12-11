@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sendai-guide-v7';
+const CACHE_NAME = 'sendai-guide-v8';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -6,7 +6,8 @@ const CORE_ASSETS = [
   './app.js',
   './manifest.json',
   './icon.svg',
-  './data/places.js'
+  './data/places.js',
+  './data/trip.js'
 ];
 
 self.addEventListener('install', (event) => {
@@ -36,8 +37,8 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Network-first for data/places.js so new cards appear immediately when online
-  if (url.pathname.endsWith('places.js')) {
+  // Network-first for data/*.js so new cards/trip updates appear immediately when online
+  if (url.pathname.includes('/data/') && url.pathname.endsWith('.js')) {
     event.respondWith(
       fetch(request)
         .then((response) => {

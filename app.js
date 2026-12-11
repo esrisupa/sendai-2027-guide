@@ -1,10 +1,13 @@
 (() => {
-  const ASSET_V = 'v7';
+  const ASSET_V = 'v8';
   const withVer = (url) => (url ? `${url}?${ASSET_V}` : '');
 
   const state = {
     data: null,
+    trip: null,
+    activeTab: 'home',
     selectedArea: 'All',
+    selectedDay: 1,
     activePlace: null,
     activeIndex: 0,
     isMapOpen: false,
@@ -16,13 +19,39 @@
   };
 
   const els = {
-    homeView: document.getElementById('home-view'),
     tripTitle: document.getElementById('trip-title'),
     tripSubtitle: document.getElementById('trip-subtitle'),
-    areaFilters: document.getElementById('area-filters'),
-    placesGrid: document.getElementById('places-grid'),
     offlineBtn: document.getElementById('offline-btn'),
     offlineLabel: document.getElementById('offline-label'),
+
+    tabs: {
+      home: document.getElementById('tab-home'),
+      itinerary: document.getElementById('tab-itinerary'),
+      places: document.getElementById('tab-places'),
+      hotels: document.getElementById('tab-hotels'),
+      bookings: document.getElementById('tab-bookings')
+    },
+    navButtons: document.querySelectorAll('[data-nav]'),
+
+    statDays: document.getElementById('stat-days'),
+    statPlaces: document.getElementById('stat-places'),
+    statHotels: document.getElementById('stat-hotels'),
+    statBookings: document.getElementById('stat-bookings'),
+    homeFeatured: document.getElementById('home-featured'),
+
+    dayFilters: document.getElementById('day-filters'),
+    itineraryList: document.getElementById('itinerary-list'),
+    itineraryBadge: document.getElementById('itinerary-badge'),
+
+    areaFilters: document.getElementById('area-filters'),
+    placesGrid: document.getElementById('places-grid'),
+    placesCountPill: document.getElementById('places-count-pill'),
+
+    hotelsList: document.getElementById('hotels-list'),
+    hotelsBadge: document.getElementById('hotels-badge'),
+
+    bookingsList: document.getElementById('bookings-list'),
+    bookingsBadge: document.getElementById('bookings-badge'),
 
     viewer: document.getElementById('viewer-view'),
     backBtn: document.getElementById('back-btn'),
@@ -42,15 +71,23 @@
   function init() {
     registerServiceWorker();
     state.data = window.TRAVEL_GUIDE_DATA;
-    if (!state.data) {
-      els.placesGrid.innerHTML =
-        '<p style="color:#796256;text-align:center;">Could not load guide data.</p>';
-      return;
-    }
+    state.trip = window.TRIP_HUB_DATA;
+    if (!state.data) return;
+
     els.tripTitle.textContent = state.data.tripTitle || 'Travel Pocket Guide';
     els.tripSubtitle.textContent = state.data.tripSubtitle || '';
+
+    renderHome();
+    renderItinerary();
     renderFilters();
     renderPlaces();
+    renderHotels();
+    renderBookings();
+
+    els.navButtons.forEach((btn) => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.nav));
+    });
+
     syncFromHash();
   }
 
@@ -58,6 +95,191 @@
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       navigator.serviceWorker.register('sw.js').catch(() => {});
     }
+  }
+
+  function switchTab(tabName) {
+    if (!els.tabs[tabName]) return;
+    state.activeTab = tabName;
+    Object.entries(els.tabs).forEach(([key, el]) => {
+      el.classList.toggle('hidden', key !== tabName);
+    });
+    document.querySelectorAll('.bottom-nav .nav-tab').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.nav === tabName);
+    });
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  function renderHome() {
+    const places = state.data.places || [];
+    const totalCards = places.reduce((acc, p) => acc + p.cards.length, 0);
+    const readyPlaces = places.filter((p) => p.cards.length > 0);
+    const mapCount = places.filter((p) => p.mapImage).length;
+
+    els.statPlaces.textContent = `${readyPlaces.length} spots • ${totalCards} cards`;
+    if (els.placesCountPill) {
+      els.placesCountPill.textContent = `${totalCards} cards • ${mapCount} maps`;
+    }
+
+    if (state.trip) {
+      const days = state.trip.itinerary?.length || 0;
+      const hotels = state.trip.hotels?.length || 0;
+      const bookingTotal = (state.trip.flights?.length || 0) + (state.trip.bookings?.length || 0);
+      els.statDays.textContent = `${days} days planned`;
+      els.statHotels.textContent = `${hotels} stays • JP address`;
+      els.statBookings.textContent = `${bookingTotal} items saved`;
+
+      const badgeText = state.trip.isSampleData ? 'Sample Layout' : state.trip.tripDates;
+      els.itineraryBadge.textContent = badgeText;
+      els.hotelsBadge.textContent = badgeText;
+      els.bookingsBadge.textContent = badgeText;
+    }
+
+    els.homeFeatured.innerHTML = '';
+    readyPlaces.forEach((place) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'featured-mini';
+      btn.innerHTML = `
+        <img src="${withVer(place.cover)}" alt="${place.title}" loading="lazy" />
+        <div class="featured-mini-body">
+          <div class="featured-mini-area">${place.area}</div>
+          <div class="featured-mini-title">${place.title}</div>
+        </div>
+      `;
+      btn.addEventListener('click', () => openViewer(place, 0));
+      els.homeFeatured.appendChild(btn);
+    });
+  }
+
+  function renderItinerary() {
+    if (!state.trip || !state.trip.itinerary) return;
+    const days = state.trip.itinerary;
+
+    els.dayFilters.innerHTML = '';
+    days.forEach((d) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'filter-pill' + (d.day === state.selectedDay ? ' active' : '');
+      btn.textContent = `Day ${d.day} • ${d.region}`;
+      btn.addEventListener('click', () => {
+        state.selectedDay = d.day;
+        renderItinerary();
+      });
+      els.dayFilters.appendChild(btn);
+    });
+
+    const activeDay = days.find((d) => d.day === state.selectedDay) || days[0];
+    els.itineraryList.innerHTML = '';
+    if (!activeDay) return;
+
+    const panel = document.createElement('article');
+    panel.className = 'info-panel';
+
+    const itemsHtml = activeDay.items
+      .map((item, idx) => {
+        const linkedPlace = item.placeId
+          ? state.data.places.find((p) => p.id === item.placeId && p.cards.length > 0)
+          : null;
+        const btnHtml = linkedPlace
+          ? `<button class="guide-jump-btn" type="button" data-open-place="${linkedPlace.id}">Open Place Guide →</button>`
+          : '';
+        return `
+          <div class="timeline-item">
+            <div class="time-col">${item.time}</div>
+            <div class="timeline-body">
+              <div class="timeline-title">${item.title}</div>
+              <div class="timeline-note">${item.note}</div>
+              ${btnHtml}
+            </div>
+          </div>
+        `;
+      })
+      .join('');
+
+    panel.innerHTML = `
+      <div class="day-banner">
+        <h3 class="day-title">${activeDay.title}</h3>
+        <span class="area-tag">${activeDay.date}</span>
+      </div>
+      ${itemsHtml}
+    `;
+
+    panel.querySelectorAll('[data-open-place]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const place = state.data.places.find((p) => p.id === btn.dataset.openPlace);
+        if (place) openViewer(place, 0);
+      });
+    });
+
+    els.itineraryList.appendChild(panel);
+  }
+
+  function renderHotels() {
+    if (!state.trip || !state.trip.hotels) return;
+    els.hotelsList.innerHTML = '';
+
+    state.trip.hotels.forEach((h) => {
+      const card = document.createElement('article');
+      card.className = 'info-panel';
+      const notesHtml = (h.notes || []).map((n) => `<li>${n}</li>`).join('');
+      card.innerHTML = `
+        <div class="place-meta-top">
+          <span class="area-tag">${h.city}</span>
+          <span class="card-count-badge">${h.dates}</span>
+        </div>
+        <h3 class="place-title">${h.name}</h3>
+        <p class="place-subtitle">Check-in ${h.checkIn} • Check-out ${h.checkOut}</p>
+        <p class="place-subtitle" style="margin-top:6px;">${h.addressEn}</p>
+        <div class="jp-address-box">
+          <div class="jp-address-label">Show to Taxi Driver (JP Address)</div>
+          <div class="jp-address-text">${h.addressJp}</div>
+        </div>
+        <ul class="meta-list">${notesHtml}</ul>
+        <div class="action-row">
+          <a class="action-link" href="${h.mapsUrl}" target="_blank" rel="noopener">Open in Google Maps ↗</a>
+        </div>
+      `;
+      els.hotelsList.appendChild(card);
+    });
+  }
+
+  function renderBookings() {
+    if (!state.trip) return;
+    els.bookingsList.innerHTML = '';
+
+    (state.trip.flights || []).forEach((f) => {
+      const card = document.createElement('article');
+      card.className = 'info-panel';
+      card.innerHTML = `
+        <div class="place-meta-top">
+          <span class="area-tag">${f.leg}</span>
+          <span class="card-count-badge">${f.date}</span>
+        </div>
+        <div class="flight-route">${f.route}</div>
+        <div class="place-subtitle">${f.airline}</div>
+        <div class="flight-times">
+          <span>Dep: ${f.depart}</span>
+          <span>Arr: ${f.arrive}</span>
+        </div>
+        <p class="place-subtitle" style="margin-top:8px;">${f.terminal}</p>
+      `;
+      els.bookingsList.appendChild(card);
+    });
+
+    (state.trip.bookings || []).forEach((b) => {
+      const card = document.createElement('article');
+      card.className = 'info-panel';
+      card.innerHTML = `
+        <div class="place-meta-top">
+          <span class="area-tag">${b.category}</span>
+          <span class="card-count-badge">${b.status}</span>
+        </div>
+        <h3 class="place-title" style="font-size:16px;">${b.title}</h3>
+        <p class="place-subtitle">${b.date}</p>
+        <p class="timeline-note" style="margin-top:6px;">${b.detail}</p>
+      `;
+      els.bookingsList.appendChild(card);
+    });
   }
 
   function renderFilters() {
@@ -94,7 +316,7 @@
         ? `Planned (${place.plannedTotal})`
         : readyCount < place.plannedTotal
           ? `${readyCount} / ${place.plannedTotal} ready`
-          : `${readyCount} cards`;
+          : `${readyCount} cards${place.mapImage ? ' + Map' : ''}`;
 
       const thumbHtml = place.cover
         ? `<img class="place-thumb" src="${withVer(place.cover)}" alt="${place.title}" loading="lazy" />`
@@ -194,7 +416,6 @@
     els.prevBtn.disabled = state.activeIndex === 0;
     els.nextBtn.disabled = state.activeIndex === place.cards.length - 1;
 
-    // Preload neighbors + map for instant swipe/toggle
     [state.activeIndex - 1, state.activeIndex + 1].forEach((i) => {
       if (place.cards[i]) {
         const img = new Image();
@@ -206,7 +427,6 @@
       mapImg.src = withVer(place.mapImage);
     }
 
-    // Highlight active jump pill
     const pills = els.jumpBar.querySelectorAll('.jump-pill');
     pills.forEach((pill, i) => {
       pill.classList.toggle('active', i === state.activeIndex);
@@ -268,7 +488,6 @@
     openViewer(place, idx, false);
   }
 
-  // Save all card images into Cache Storage for offline travel
   async function saveAllOffline() {
     if (!('caches' in window) || !state.data) {
       els.offlineLabel.textContent = 'Use HTTPS for Offline';
@@ -282,7 +501,8 @@
       './app.js',
       './manifest.json',
       './icon.svg',
-      './data/places.js'
+      './data/places.js',
+      './data/trip.js'
     ];
     state.data.places.forEach((p) => {
       if (p.cover) urls.push(withVer(p.cover));
@@ -291,7 +511,7 @@
     });
 
     try {
-      const cache = await caches.open('sendai-guide-v7');
+      const cache = await caches.open('sendai-guide-v8');
       await cache.addAll([...new Set(urls)]);
       els.offlineBtn.classList.add('is-ready');
       els.offlineLabel.textContent = 'Offline Ready ✓';
@@ -301,7 +521,6 @@
     }
   }
 
-  // Event listeners
   els.backBtn.addEventListener('click', () => {
     if (state.isMapOpen) toggleMapView(false);
     else closeViewer(true);
@@ -312,7 +531,6 @@
   els.zoomBtn.addEventListener('click', () => setZoom(!state.isZoomed));
   els.offlineBtn.addEventListener('click', saveAllOffline);
 
-  // Touch swipe & double-tap zoom
   els.stage.addEventListener('touchstart', (e) => {
     if (e.touches.length !== 1) return;
     state.touchStartX = e.touches[0].clientX;
@@ -321,7 +539,7 @@
   }, { passive: true });
 
   els.stage.addEventListener('touchmove', (e) => {
-    if (state.isZoomed || e.touches.length !== 1) return;
+    if (state.isZoomed || state.isMapOpen || e.touches.length !== 1) return;
     const dx = e.touches[0].clientX - state.touchStartX;
     const dy = e.touches[0].clientY - state.touchStartY;
     if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 10) {
@@ -334,7 +552,7 @@
   els.stage.addEventListener('touchend', () => {
     els.cardFrame.style.transition = '';
     els.cardFrame.style.transform = '';
-    if (!state.isZoomed && Math.abs(state.touchDeltaX) > 45) {
+    if (!state.isZoomed && !state.isMapOpen && Math.abs(state.touchDeltaX) > 45) {
       stepCard(state.touchDeltaX < 0 ? 1 : -1);
     }
     state.touchDeltaX = 0;
@@ -348,13 +566,13 @@
     state.lastTapTime = now;
   });
 
-  // Keyboard navigation for desktop preview
   window.addEventListener('keydown', (e) => {
     if (!state.activePlace) return;
     if (e.key === 'ArrowRight') stepCard(1);
     if (e.key === 'ArrowLeft') stepCard(-1);
     if (e.key === 'Escape') {
       if (state.isZoomed) setZoom(false);
+      else if (state.isMapOpen) toggleMapView(false);
       else closeViewer(true);
     }
   });

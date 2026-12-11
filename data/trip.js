@@ -4,7 +4,7 @@ window.TRIP_HUB_DATA = {
   "tripDates": "Dec 30, 2026 – Jan 9, 2027",
   "travelers": "3 Travelers",
   "hotelsBadge": "6 Stays • 10 Nights",
-  "itineraryBadge": "Dec 30 – Jan 5 Updated",
+  "itineraryBadge": "Dec 30 – Jan 7 Updated",
   "bookingsBadge": "Sample Layout",
   "itinerary": [
     {
@@ -261,16 +261,67 @@ window.TRIP_HUB_DATA = {
     },
     {
       "day": 8,
-      "date": "Jan 6–8 • Sample",
-      "region": "Tokyo & Kamakura",
-      "title": "Kamakura & Tokyo Days (Sample)",
+      "date": "Jan 6, 2027",
+      "region": "Tokyo",
+      "title": "Tokyo Free Day (Placeholder)",
       "items": [
+        {
+          "time": "All Day",
+          "period": "Daytime",
+          "title": "Tokyo Sightseeing & Shopping",
+          "note": "Placeholder for Jan 6 — send your Jan 6 plan anytime to update."
+        }
+      ]
+    },
+    {
+      "day": 9,
+      "date": "Jan 7, 2027",
+      "region": "Kamakura → Tokyo",
+      "title": "Kamakura Heritage & Akihabara",
+      "items": [
+        {
+          "time": "06:30",
+          "period": "Morning",
+          "title": "Depart Tokyo for Kamakura",
+          "note": "Early morning train from Ueno toward Kamakura & Enoden Line to Hase Station."
+        },
         {
           "time": "08:30",
           "period": "Morning",
-          "title": "Kotoku-in Daibutsu (Kamakura)",
-          "note": "Enoden to Hase Station • Bright morning light on the Great Buddha.",
+          "title": "Hasedera Temple & Kotoku-in Daibutsu",
+          "note": "Morning coastal visit to Hasedera's ocean view & the 11.35m Great Buddha.",
           "placeId": "kotoku-in"
+        },
+        {
+          "time": "11:00",
+          "period": "Morning",
+          "title": "Take Enoden to Kamakura Station",
+          "note": "Short nostalgic Enoden ride from Hase Station back to Kamakura Station."
+        },
+        {
+          "time": "11:20",
+          "period": "Midday",
+          "title": "Komachi-dori Street & Lunch",
+          "note": "Stroll lively Komachi Street for lunch, shirasu rice bowls & Kamakura snacks."
+        },
+        {
+          "time": "13:30",
+          "period": "Afternoon",
+          "title": "Tsurugaoka Hachimangu",
+          "note": "Walk up to Kamakura's grand Shinto shrine, Genpei Ponds & Hongu Sanctuary.",
+          "placeId": "tsurugaoka-hachimangu"
+        },
+        {
+          "time": "15:00",
+          "period": "Afternoon",
+          "title": "Return to Ueno",
+          "note": "Catch the JR train from Kamakura back to Ueno (~1 hr) and drop bags at the hotel."
+        },
+        {
+          "time": "17:00",
+          "period": "Evening",
+          "title": "Akihabara Electric Town",
+          "note": "Evening stroll through anime, retro game, electronics & gachapon shops."
         }
       ]
     }

@@ -410,6 +410,16 @@ window.TRAVEL_GUIDE_DATA = {
           "image": "Kotoku_in/01_Overview_Route.jpg"
         }
       ]
+    },
+    {
+      "id": "tsurugaoka-hachimangu",
+      "area": "Kamakura",
+      "title": "Tsurugaoka Hachimangu",
+      "subtitle": "Grand Shrine, Genpei Ponds & Komachi-dori",
+      "duration": "1 – 1.5 hrs",
+      "plannedTotal": 4,
+      "cover": "",
+      "cards": []
     }
   ]
 };

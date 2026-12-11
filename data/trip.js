@@ -4,7 +4,7 @@ window.TRIP_HUB_DATA = {
   "tripDates": "Dec 30, 2026 – Jan 9, 2027",
   "travelers": "3 Travelers",
   "hotelsBadge": "6 Stays • 10 Nights",
-  "itineraryBadge": "Dec 30 – Jan 7 Updated",
+  "itineraryBadge": "Dec 30 – Jan 8 Updated",
   "bookingsBadge": "Sample Layout",
   "itinerary": [
     {
@@ -322,6 +322,64 @@ window.TRIP_HUB_DATA = {
           "period": "Evening",
           "title": "Akihabara Electric Town",
           "note": "Evening stroll through anime, retro game, electronics & gachapon shops."
+        }
+      ]
+    },
+    {
+      "day": 10,
+      "date": "Jan 8, 2027",
+      "region": "Ueno → Ginza → Narita",
+      "title": "Takeya Ueno, Ginza & Narita Transfer",
+      "items": [
+        {
+          "time": "08:30",
+          "period": "Morning",
+          "title": "Check-out, Store Luggage & Walk to Takeya",
+          "note": "Check out from Tosei Hotel Cocone Ueno, leave bags at reception, and walk to Takeya (Purple Building)."
+        },
+        {
+          "time": "09:00",
+          "period": "Morning",
+          "title": "Shopping at Takeya Ueno",
+          "note": "Tax-free shopping for snacks, matcha, cosmetics & souvenirs (bring passport!)."
+        },
+        {
+          "time": "11:00",
+          "period": "Morning",
+          "title": "Drop Purchases at Hotel & Head to Ginza",
+          "note": "Return briefly to pack shopping bags, then take the subway down to Ginza."
+        },
+        {
+          "time": "12:00",
+          "period": "Afternoon",
+          "title": "Lunch & Shopping in Ginza",
+          "note": "Enjoy lunch and browse Uniqlo Ginza Flagship, Itoya stationery & Ginza Six."
+        },
+        {
+          "time": "16:00",
+          "period": "Afternoon",
+          "title": "Pick Up Luggage & Depart for Narita Airport",
+          "note": "Collect luggage at Tosei Hotel Cocone Ueno and take Keisei Skyliner to Narita."
+        },
+        {
+          "time": "18:30",
+          "period": "Evening",
+          "title": "Arrive at Narita & Shuttle to Hotel",
+          "note": "Board the free Narita Tobu Hotel Airport shuttle bus and check in for the night."
+        }
+      ]
+    },
+    {
+      "day": 11,
+      "date": "Jan 9, 2027",
+      "region": "Narita → BKK",
+      "title": "Departure Day (Placeholder)",
+      "items": [
+        {
+          "time": "Morning",
+          "period": "Morning",
+          "title": "Check-out & Shuttle to Narita Airport",
+          "note": "Placeholder for Jan 9 — send your return flight time anytime to update."
         }
       ]
     }

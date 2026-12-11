@@ -1,6 +1,6 @@
 window.TRAVEL_GUIDE_DATA = {
-  "tripTitle": "Sendai & Nikko 2027",
-  "tripSubtitle": "Winter Pocket Travel Guide",
+  "tripTitle": "Sendai & Tokyo 2027",
+  "tripSubtitle": "Pocket Travel Guide",
   "places": [
     {
       "id": "nikko-toshogu",

@@ -1,7 +1,7 @@
 {
-  "name": "Sendai & Nikko 2027 Pocket Guide",
+  "name": "Sendai & Tokyo 2027 Pocket Guide",
   "short_name": "Japan Guide",
-  "description": "Personal winter travel guide cards for Sendai & Nikko",
+  "description": "Personal New Year travel guide cards for Sendai & Tokyo",
   "start_url": "./index.html",
   "display": "standalone",
   "orientation": "portrait",

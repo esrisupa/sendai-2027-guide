@@ -288,7 +288,7 @@
     });
 
     try {
-      const cache = await caches.open('sendai-guide-v5');
+      const cache = await caches.open('sendai-guide-v6');
       await cache.addAll([...new Set(urls)]);
       els.offlineBtn.classList.add('is-ready');
       els.offlineLabel.textContent = 'Offline Ready ✓';

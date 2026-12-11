@@ -4,7 +4,7 @@ window.TRIP_HUB_DATA = {
   "tripDates": "Dec 30, 2026 – Jan 9, 2027",
   "travelers": "3 Travelers",
   "hotelsBadge": "6 Stays • 10 Nights",
-  "itineraryBadge": "Dec 30 – Jan 4 Updated",
+  "itineraryBadge": "Dec 30 – Jan 5 Updated",
   "bookingsBadge": "Sample Layout",
   "itinerary": [
     {
@@ -228,23 +228,49 @@ window.TRIP_HUB_DATA = {
     },
     {
       "day": 7,
-      "date": "Jan 5–8 • Sample",
+      "date": "Jan 5, 2027",
+      "region": "Sendai → Tokyo",
+      "title": "Asaichi Market, Drive to Tokyo & Asakusa",
+      "items": [
+        {
+          "time": "07:00",
+          "period": "Morning",
+          "title": "Breakfast at Sendai Asaichi Market",
+          "note": "Enjoy fresh seafood bowls, warm snacks & local produce at Sendai Morning Market."
+        },
+        {
+          "time": "09:00",
+          "period": "Morning",
+          "title": "Check-out & Drive to Tokyo",
+          "note": "Check out from Hotel Keihan Sendai and drive south to Tokyo (~4.5–5 hrs via expressway)."
+        },
+        {
+          "time": "15:00",
+          "period": "Afternoon",
+          "title": "Return Rental Car & Check-in at Tosei Hotel Cocone Ueno",
+          "note": "Drop off the ORIX rental car in Tokyo, then check in at Ueno."
+        },
+        {
+          "time": "16:00",
+          "period": "Evening",
+          "title": "Asakusa District & Tokyo Skytree",
+          "note": "Evening stroll at illuminated Kaminarimon, Senso-ji, Sumida River & Tokyo Skytree.",
+          "placeId": "asakusa"
+        }
+      ]
+    },
+    {
+      "day": 8,
+      "date": "Jan 6–8 • Sample",
       "region": "Tokyo & Kamakura",
-      "title": "Kamakura & Asakusa (Sample)",
+      "title": "Kamakura & Tokyo Days (Sample)",
       "items": [
         {
           "time": "08:30",
           "period": "Morning",
-          "title": "Kotoku-in Daibutsu",
+          "title": "Kotoku-in Daibutsu (Kamakura)",
           "note": "Enoden to Hase Station • Bright morning light on the Great Buddha.",
           "placeId": "kotoku-in"
-        },
-        {
-          "time": "14:00",
-          "period": "Afternoon",
-          "title": "Asakusa District",
-          "note": "Kaminarimon, Street Food, Senso-ji, Sumida Skytree view & 8F Sky Deck.",
-          "placeId": "asakusa"
         }
       ]
     }

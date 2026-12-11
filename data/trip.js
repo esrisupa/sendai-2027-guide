@@ -1,11 +1,11 @@
 // Sample trip structure — replace with your real dates, hotels, flights & bookings anytime!
 window.TRIP_HUB_DATA = {
   "isSampleData": false,
-  "tripDates": "Dec 30, 2026 – Jan 9, 2027",
+  "tripDates": "Dec 29, 2026 – Jan 9, 2027",
   "travelers": "3 Travelers",
   "hotelsBadge": "6 Stays • 10 Nights",
-  "itineraryBadge": "Dec 30 – Jan 8 Updated",
-  "bookingsBadge": "Sample Layout",
+  "itineraryBadge": "Dec 30 – Jan 9 Updated",
+  "bookingsBadge": "Vietnam Airlines • 4 Flights",
   "itinerary": [
     {
       "day": 1,
@@ -373,13 +373,25 @@ window.TRIP_HUB_DATA = {
       "day": 11,
       "date": "Jan 9, 2027",
       "region": "Narita → BKK",
-      "title": "Departure Day (Placeholder)",
+      "title": "Return Flights (NRT → SGN → BKK)",
       "items": [
         {
-          "time": "Morning",
+          "time": "06:30",
           "period": "Morning",
-          "title": "Check-out & Shuttle to Narita Airport",
-          "note": "Placeholder for Jan 9 — send your return flight time anytime to update."
+          "title": "Check-out & Hotel Shuttle to Narita T1",
+          "note": "Check out from Narita Tobu Hotel Airport and take the free shuttle to Terminal 1."
+        },
+        {
+          "time": "09:30",
+          "period": "Morning",
+          "title": "Depart Narita on VN307",
+          "note": "Fly NRT → Ho Chi Minh City (SGN T2, arrives 14:05) • 3h layover."
+        },
+        {
+          "time": "17:05",
+          "period": "Evening",
+          "title": "Depart Ho Chi Minh City on VN607",
+          "note": "Fly SGN → Bangkok (BKK), arriving home at 18:30."
         }
       ]
     }
@@ -472,45 +484,56 @@ window.TRIP_HUB_DATA = {
   ],
   "flights": [
     {
-      "leg": "Outbound Flight",
-      "route": "BKK → NRT / HND",
-      "airline": "Sample Airline • TG / JL / NH",
-      "date": "Dec 2026 (Sample)",
-      "depart": "23:55 BKK",
-      "arrive": "07:45 TYO (+1)",
-      "terminal": "Terminal 1 / 3 • Check-in 3 hrs prior"
+      "leg": "Outbound 1 • VN618",
+      "route": "BKK (T2) → HAN (T2)",
+      "airline": "Vietnam Airlines • VN618",
+      "date": "Dec 29, 2026",
+      "depart": "19:00 BKK",
+      "arrive": "20:55 HAN",
+      "terminal": "Bangkok Terminal 2 → Hanoi Terminal 2 • 3h 25m layover"
     },
     {
-      "leg": "Return Flight",
-      "route": "NRT / HND → BKK",
-      "airline": "Sample Airline • TG / JL / NH",
-      "date": "Jan 2027 (Sample)",
-      "depart": "11:00 TYO",
-      "arrive": "16:00 BKK",
-      "terminal": "Terminal 1 / 3 • Tax-free shopping before gate"
+      "leg": "Outbound 2 • VN310",
+      "route": "HAN → NRT (T1)",
+      "airline": "Vietnam Airlines • VN310",
+      "date": "Dec 30, 2026",
+      "depart": "00:20 HAN",
+      "arrive": "07:00 NRT",
+      "terminal": "Arrives Tokyo Narita Terminal 1 • Head to ORIX Rent-A-Car at 08:30"
+    },
+    {
+      "leg": "Return 1 • VN307",
+      "route": "NRT (T1) → SGN (T2)",
+      "airline": "Vietnam Airlines • VN307",
+      "date": "Jan 9, 2027",
+      "depart": "09:30 NRT",
+      "arrive": "14:05 SGN",
+      "terminal": "Narita Terminal 1 → Ho Chi Minh Terminal 2 • 3h 00m layover"
+    },
+    {
+      "leg": "Return 2 • VN607",
+      "route": "SGN → BKK",
+      "airline": "Vietnam Airlines • VN607",
+      "date": "Jan 9, 2027",
+      "depart": "17:05 SGN",
+      "arrive": "18:30 BKK",
+      "terminal": "Ho Chi Minh Terminal 2 → Bangkok Suvarnabhumi"
     }
   ],
   "bookings": [
     {
-      "category": "Rail & Pass",
-      "title": "JR East Tohoku Area Pass / Shinkansen",
-      "date": "Active Days: Sample",
-      "status": "Planned",
-      "detail": "Reserve Tohoku Shinkansen (Hayabusa / Yamabiko) seats via Ekinet or JR counter."
-    },
-    {
-      "category": "Local Access",
-      "title": "Ginzan Onsen Winter Evening Shuttle",
-      "date": "Yamagata Day",
-      "status": "Check Rules",
-      "detail": "Confirm winter evening entry & shuttle bus reservation rules in advance."
+      "category": "Car Rental",
+      "title": "ORIX Rent-A-Car (Narita → Tokyo)",
+      "date": "Dec 30, 2026 (08:30) – Jan 5, 2027 (15:00)",
+      "status": "Booked",
+      "detail": "Pick up at Narita International Airport Rental Site • Confirm studless winter tires & ETC card."
     },
     {
       "category": "Activity",
       "title": "Zao Ski Rentals & Lift IC Pass",
-      "date": "Zao Ski Day",
+      "date": "Jan 1 – Jan 2, 2027",
       "status": "On-site",
-      "detail": "Buy half-day / full-day IC lift pass and rent gear near Zao Ropeway base."
+      "detail": "Buy lift IC pass and rent ski gear near Zao Ropeway / base station."
     }
   ]
 };

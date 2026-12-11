@@ -4,7 +4,7 @@ window.TRIP_HUB_DATA = {
   "tripDates": "Dec 30, 2026 – Jan 9, 2027",
   "travelers": "3 Travelers",
   "hotelsBadge": "6 Stays • 10 Nights",
-  "itineraryBadge": "Day 1 Live • More Coming",
+  "itineraryBadge": "Days 1–2 Live • More Coming",
   "bookingsBadge": "Sample Layout",
   "itinerary": [
     {
@@ -60,22 +60,46 @@ window.TRIP_HUB_DATA = {
     },
     {
       "day": 2,
-      "date": "Day 2 • Sample",
-      "region": "Yamagata",
-      "title": "Zao Ski & Ginzan Twilight",
+      "date": "Dec 31, 2026 • NYE",
+      "region": "Nikko → Ginzan",
+      "title": "Kegon Falls & Ginzan Onsen NYE",
       "items": [
+        {
+          "time": "08:00",
+          "period": "Morning",
+          "title": "Check-out & Drive to Kegon Falls",
+          "note": "Check out from Nikko Station Hotel II and head up Irohazaka Road to Oku-Nikko."
+        },
         {
           "time": "09:00",
           "period": "Morning",
-          "title": "Zao Onsen Ski Resort",
-          "note": "Ride Zao Ropeway up to Jizo Summit (1,661m) & enjoy powder slopes.",
-          "placeId": "zao-onsen-ski"
+          "title": "Kegon Falls",
+          "note": "Upper View Deck & 100m bedrock elevator down to the frozen waterfall basin.",
+          "placeId": "kegon-falls"
         },
         {
-          "time": "15:30",
+          "time": "10:00",
+          "period": "Morning",
+          "title": "Drive to Ginzan Onsen",
+          "note": "Long scenic winter highway drive north into Yamagata Prefecture."
+        },
+        {
+          "time": "Midday",
+          "period": "Afternoon",
+          "title": "Lunch at Highway Service Area (SA/PA)",
+          "note": "Take a relaxed lunch and warm drink break at a Tohoku Expressway Service Area."
+        },
+        {
+          "time": "15:00",
+          "period": "Afternoon",
+          "title": "Check-in at Kosekiya Bekkan",
+          "note": "Park at the designated guest lot/shuttle, check in & settle into your ryokan."
+        },
+        {
+          "time": "16:00+",
           "period": "Evening",
-          "title": "Ginzan Onsen",
-          "note": "Arrive pre-dusk for gas lamps (~16:30) & warm up at Warashi-yu Footbath.",
+          "title": "Ginzan Onsen Photo Walk & NYE",
+          "note": "Stroll gas-lit Taisho street (~16:30 lights on), Warashi-yu Footbath & Shirogane Bridge.",
           "placeId": "ginzan-onsen"
         }
       ]

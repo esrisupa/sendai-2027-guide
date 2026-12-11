@@ -1,4 +1,7 @@
 (() => {
+  const ASSET_V = 'v7';
+  const withVer = (url) => (url ? `${url}?${ASSET_V}` : '');
+
   const state = {
     data: null,
     selectedArea: 'All',
@@ -94,7 +97,7 @@
           : `${readyCount} cards`;
 
       const thumbHtml = place.cover
-        ? `<img class="place-thumb" src="${place.cover}" alt="${place.title}" loading="lazy" />`
+        ? `<img class="place-thumb" src="${withVer(place.cover)}" alt="${place.title}" loading="lazy" />`
         : `<div class="thumb-placeholder"><span>❄️</span>Coming Soon</div>`;
 
       card.innerHTML = `
@@ -172,7 +175,7 @@
     if (!place) return;
 
     if (state.isMapOpen && place.mapImage) {
-      els.cardImage.src = place.mapImage;
+      els.cardImage.src = withVer(place.mapImage);
       els.cardImage.alt = `${place.title} — Top-View Map`;
       els.viewerCardCounter.textContent = 'Top-View Map • Tap Map to return';
       els.prevBtn.disabled = true;
@@ -182,7 +185,7 @@
     }
 
     const card = place.cards[state.activeIndex];
-    els.cardImage.src = card.image;
+    els.cardImage.src = withVer(card.image);
     els.cardImage.alt = `${place.title} — ${card.title}`;
 
     const total = String(place.cards.length).padStart(2, '0');
@@ -195,12 +198,12 @@
     [state.activeIndex - 1, state.activeIndex + 1].forEach((i) => {
       if (place.cards[i]) {
         const img = new Image();
-        img.src = place.cards[i].image;
+        img.src = withVer(place.cards[i].image);
       }
     });
     if (place.mapImage) {
       const mapImg = new Image();
-      mapImg.src = place.mapImage;
+      mapImg.src = withVer(place.mapImage);
     }
 
     // Highlight active jump pill
@@ -282,13 +285,13 @@
       './data/places.js'
     ];
     state.data.places.forEach((p) => {
-      if (p.cover) urls.push(p.cover);
-      if (p.mapImage) urls.push(p.mapImage);
-      p.cards.forEach((c) => urls.push(c.image));
+      if (p.cover) urls.push(withVer(p.cover));
+      if (p.mapImage) urls.push(withVer(p.mapImage));
+      p.cards.forEach((c) => urls.push(withVer(c.image)));
     });
 
     try {
-      const cache = await caches.open('sendai-guide-v6');
+      const cache = await caches.open('sendai-guide-v7');
       await cache.addAll([...new Set(urls)]);
       els.offlineBtn.classList.add('is-ready');
       els.offlineLabel.textContent = 'Offline Ready ✓';

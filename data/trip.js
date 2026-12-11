@@ -4,34 +4,57 @@ window.TRIP_HUB_DATA = {
   "tripDates": "Dec 30, 2026 – Jan 9, 2027",
   "travelers": "3 Travelers",
   "hotelsBadge": "6 Stays • 10 Nights",
-  "itineraryBadge": "Sample Layout",
+  "itineraryBadge": "Day 1 Live • More Coming",
   "bookingsBadge": "Sample Layout",
   "itinerary": [
     {
       "day": 1,
-      "date": "Day 1 • Sample",
+      "date": "Dec 30, 2026",
       "region": "Nikko",
-      "title": "Nikko Heritage & Waterfall",
+      "title": "Arrival, Car Pickup & Nikko Toshogu",
       "items": [
         {
-          "time": "09:00",
+          "time": "07:00",
           "period": "Morning",
+          "title": "Land at Narita International Airport",
+          "note": "Clear immigration, pick up luggage, and head toward the rental car shuttle/counter."
+        },
+        {
+          "time": "08:30",
+          "period": "Morning",
+          "title": "Pick Up Rental Car — ORIX Rent-A-Car",
+          "note": "Narita International Airport Rental Site • Confirm winter/studless tires & ETC card."
+        },
+        {
+          "time": "10:00",
+          "period": "Morning",
+          "title": "Drive to Nikko",
+          "note": "Depart Narita for Nikko via expressway (~2.5–3 hrs with a quick rest stop)."
+        },
+        {
+          "time": "13:00",
+          "period": "Afternoon",
           "title": "Nikko Toshogu Shrine",
-          "note": "Start at Five-Story Pagoda & follow the 6-stop winter route (1.5–2 hrs).",
+          "note": "Explore the UNESCO World Heritage shrine (note: winter last entry is 15:30).",
           "placeId": "nikko-toshogu"
         },
         {
-          "time": "13:30",
+          "time": "15:30",
           "period": "Afternoon",
-          "title": "Kegon Falls",
-          "note": "Upper free deck first, then 100m bedrock elevator to the frozen basin.",
-          "placeId": "kegon-falls"
+          "title": "Shinkyo Bridge Photo Stop",
+          "note": "Stop by Nikko's iconic vermilion sacred bridge for photos before heading to the hotel."
         },
         {
-          "time": "17:30",
+          "time": "16:00",
+          "period": "Afternoon",
+          "title": "Check-in at Nikko Station Hotel II",
+          "note": "Check in, park the car, and take a short break before evening shopping."
+        },
+        {
+          "time": "Evening",
           "period": "Evening",
-          "title": "Transfer & Check-in",
-          "note": "Sample evening transfer — update with your real train/hotel schedule."
+          "title": "Lion d'Or Nikko Store",
+          "note": "Stroll around the local supermarket for snacks, drinks, breakfast & winter essentials."
         }
       ]
     },

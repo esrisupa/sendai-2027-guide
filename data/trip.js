@@ -4,7 +4,7 @@ window.TRIP_HUB_DATA = {
   "tripDates": "Dec 30, 2026 – Jan 9, 2027",
   "travelers": "3 Travelers",
   "hotelsBadge": "6 Stays • 10 Nights",
-  "itineraryBadge": "Days 1–2 Live • More Coming",
+  "itineraryBadge": "Dec 30 – Jan 3 Updated",
   "bookingsBadge": "Sample Layout",
   "itinerary": [
     {
@@ -106,29 +106,83 @@ window.TRIP_HUB_DATA = {
     },
     {
       "day": 3,
-      "date": "Day 3 • Sample",
-      "region": "Sendai",
-      "title": "Sendai History Loop",
+      "date": "Jan 1, 2027",
+      "region": "Ginzan → Zao",
+      "title": "Zao Onsen Ski & Snow Monsters",
       "items": [
         {
-          "time": "09:30",
+          "time": "Morning",
           "period": "Morning",
-          "title": "Zuihoden Mausoleum",
-          "note": "Loople Sendai bus • Cedar stairs, Main Hall, Museum & Kansenden.",
-          "placeId": "zuihoden"
+          "title": "Check-out from Kosekiya Bekkan & Drive to Zao",
+          "note": "Placeholder — send your Jan 1 schedule anytime to update exact times."
         },
         {
-          "time": "11:30",
-          "period": "Midday",
-          "title": "Aoba Castle (Sendai Castle)",
-          "note": "Date Masamune statue, Pacific skyline view, VR Museum & Gokoku Shrine.",
-          "placeId": "aoba-castle"
+          "time": "Afternoon",
+          "period": "Afternoon",
+          "title": "Zao Onsen Ski Resort & Check-in at Le Vert Zao",
+          "note": "Ropeway to Jizo Summit, Snow Monsters & Zao Sulfur Onsen.",
+          "placeId": "zao-onsen-ski"
         }
       ]
     },
     {
       "day": 4,
-      "date": "Day 4 • Sample",
+      "date": "Jan 2, 2027",
+      "region": "Zao Onsen",
+      "title": "Zao Ski Resort Full Day",
+      "items": [
+        {
+          "time": "All Day",
+          "period": "Daytime",
+          "title": "Zao Onsen Ski Resort",
+          "note": "Full day on the powder slopes & evening sulfur onsen (send Jan 2 details to customize).",
+          "placeId": "zao-onsen-ski"
+        }
+      ]
+    },
+    {
+      "day": 5,
+      "date": "Jan 3, 2027",
+      "region": "Zao → Sendai",
+      "title": "Zuihoden, Aoba Castle & Sendai Station",
+      "items": [
+        {
+          "time": "09:00",
+          "period": "Morning",
+          "title": "Check-out & Drive to Sendai",
+          "note": "Check out from Le Vert Zao and drive east to Sendai (~1.5 hrs)."
+        },
+        {
+          "time": "11:00",
+          "period": "Morning",
+          "title": "Zuihoden Mausoleum",
+          "note": "Explore Date Masamune's Momoyama forest mausoleum, Cedar Stairs & Museum.",
+          "placeId": "zuihoden"
+        },
+        {
+          "time": "13:00",
+          "period": "Afternoon",
+          "title": "Lunch & Aoba Castle (Sendai Castle)",
+          "note": "Enjoy lunch, then visit Date Masamune Statue, VR Museum & Gokoku Shrine.",
+          "placeId": "aoba-castle"
+        },
+        {
+          "time": "15:00",
+          "period": "Afternoon",
+          "title": "Check-in at Hotel Keihan Sendai",
+          "note": "Park the car, check in, and take a short rest at the hotel."
+        },
+        {
+          "time": "Evening",
+          "period": "Evening",
+          "title": "Explore Around Sendai Station",
+          "note": "Stroll S-PAL Sendai, Clis Road shopping arcade & enjoy Sendai Gyutan dinner."
+        }
+      ]
+    },
+    {
+      "day": 6,
+      "date": "Jan 4, 2027 • Sample",
       "region": "Miyagi",
       "title": "Shiroishi Castle & Fox Village",
       "items": [
@@ -143,16 +197,16 @@ window.TRIP_HUB_DATA = {
           "time": "13:00",
           "period": "Afternoon",
           "title": "Zao Fox Village",
-          "note": "Taxi from Shiroishi • Fluffy winter foxes, Torii deck & holding session.",
+          "note": "Fluffy winter foxes, Torii deck & holding session.",
           "placeId": "zao-fox-village"
         }
       ]
     },
     {
-      "day": 5,
-      "date": "Day 5 • Sample",
+      "day": 7,
+      "date": "Jan 5–8 • Sample",
       "region": "Tokyo & Kamakura",
-      "title": "Kamakura Morning & Asakusa",
+      "title": "Kamakura & Asakusa (Sample)",
       "items": [
         {
           "time": "08:30",

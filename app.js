@@ -1,5 +1,5 @@
 (() => {
-  const ASSET_V = 'v8';
+  const ASSET_V = 'v9';
   const withVer = (url) => (url ? `${url}?${ASSET_V}` : '');
 
   const state = {
@@ -128,10 +128,9 @@
       els.statHotels.textContent = `${hotels} stays • JP address`;
       els.statBookings.textContent = `${bookingTotal} items saved`;
 
-      const badgeText = state.trip.isSampleData ? 'Sample Layout' : state.trip.tripDates;
-      els.itineraryBadge.textContent = badgeText;
-      els.hotelsBadge.textContent = badgeText;
-      els.bookingsBadge.textContent = badgeText;
+      els.itineraryBadge.textContent = state.trip.itineraryBadge || state.trip.tripDates;
+      els.hotelsBadge.textContent = state.trip.hotelsBadge || state.trip.tripDates;
+      els.bookingsBadge.textContent = state.trip.bookingsBadge || state.trip.tripDates;
     }
 
     els.homeFeatured.innerHTML = '';
@@ -511,7 +510,7 @@
     });
 
     try {
-      const cache = await caches.open('sendai-guide-v8');
+      const cache = await caches.open('sendai-guide-v9');
       await cache.addAll([...new Set(urls)]);
       els.offlineBtn.classList.add('is-ready');
       els.offlineLabel.textContent = 'Offline Ready ✓';

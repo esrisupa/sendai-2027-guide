@@ -1,8 +1,11 @@
 // Sample trip structure — replace with your real dates, hotels, flights & bookings anytime!
 window.TRIP_HUB_DATA = {
-  "isSampleData": true,
-  "tripDates": "Dec 2026 – Jan 2027",
+  "isSampleData": false,
+  "tripDates": "Dec 30, 2026 – Jan 9, 2027",
   "travelers": "3 Travelers",
+  "hotelsBadge": "6 Stays • 10 Nights",
+  "itineraryBadge": "Sample Layout",
+  "bookingsBadge": "Sample Layout",
   "itinerary": [
     {
       "day": 1,
@@ -123,31 +126,87 @@ window.TRIP_HUB_DATA = {
   ],
   "hotels": [
     {
-      "city": "Sendai",
-      "name": "Sample Sendai Station Hotel",
-      "dates": "Dec 28 – Dec 31 (3 Nights)",
+      "city": "Nikko",
+      "name": "Nikko Station Hotel II",
+      "dates": "Dec 30 – Dec 31 (1 Night)",
       "checkIn": "15:00",
-      "checkOut": "11:00",
-      "addressEn": "1-1-1 Chuo, Aoba-ku, Sendai, Miyagi (Near JR Sendai West Exit)",
-      "addressJp": "〒980-0021 宮城県仙台市青葉区中央1-1-1（仙台駅西口）",
-      "mapsUrl": "https://maps.google.com/?q=Sendai+Station+Miyagi+Japan",
+      "checkOut": "10:00",
+      "addressEn": "17-4 Matsubaracho, Nikko, Tochigi 321-1406",
+      "addressJp": "〒321-1406 栃木県日光市松原町17-4（日光ステーションホテルII番館）",
+      "mapsUrl": "https://maps.google.com/?q=Nikko+Station+Hotel+II+17-4+Matsubaracho+Nikko",
       "notes": [
-        "3-min walk from JR Sendai Shinkansen exit",
-        "Luggage storage available before check-in"
+        "Right near Tobu-Nikko & JR Nikko Stations",
+        "Easy morning bus access to Nikko Toshogu & Kegon Falls"
       ]
     },
     {
-      "city": "Tokyo",
-      "name": "Sample Tokyo City Hotel",
-      "dates": "Dec 31 – Jan 3 (3 Nights)",
+      "city": "Ginzan Onsen",
+      "name": "Kosekiya Bekkan",
+      "dates": "Dec 31 – Jan 1 (1 Night • NYE)",
+      "checkIn": "15:00",
+      "checkOut": "10:00",
+      "addressEn": "417 Ginzan Shinhata, Obanazawa, Yamagata 999-4333",
+      "addressJp": "〒999-4333 山形県尾花沢市大字銀山新畑417（古勢起屋別館）",
+      "mapsUrl": "https://maps.google.com/?q=Kosekiya+Bekkan+Ginzan+Onsen+Yamagata",
+      "notes": [
+        "Historic wooden ryokan right on Ginzan's gas-lit main street",
+        "Overnight guests enjoy evening gas lamps without day-trip crowds"
+      ]
+    },
+    {
+      "city": "Zao Onsen",
+      "name": "Le Vert Zao",
+      "dates": "Jan 1 – Jan 3 (2 Nights)",
+      "checkIn": "15:00",
+      "checkOut": "10:00",
+      "addressEn": "878-5 Zaoonsen, Yamagata-shi, Yamagata 990-2301",
+      "addressJp": "〒990-2301 山形県山形市蔵王温泉878-5（ル・ベール蔵王）",
+      "mapsUrl": "https://maps.google.com/?q=Le+Vert+Zao+878-5+Zaoonsen+Yamagata",
+      "notes": [
+        "Convenient base for Zao Onsen Ski Resort & Zao Ropeway",
+        "Check dinner arrival cutoff if staying on a half-board plan"
+      ]
+    },
+    {
+      "city": "Sendai",
+      "name": "Hotel Keihan Sendai",
+      "dates": "Jan 3 – Jan 5 (2 Nights)",
       "checkIn": "15:00",
       "checkOut": "11:00",
-      "addressEn": "Asakusa / Ueno Area, Taito-ku, Tokyo",
-      "addressJp": "〒111-0032 東京都台東区浅草（サンプル住所）",
-      "mapsUrl": "https://maps.google.com/?q=Asakusa+Station+Tokyo+Japan",
+      "addressEn": "3-3-5 Chuo, Aoba-ku, Sendai, Miyagi 980-0021",
+      "addressJp": "〒980-0021 宮城県仙台市青葉区中央3-3-5（ホテル京阪 仙台）",
+      "mapsUrl": "https://maps.google.com/?q=Hotel+Keihan+Sendai+3-3-5+Chuo+Aoba-ku",
       "notes": [
-        "Direct subway access to Narita / Haneda airport",
-        "Replace this sample with your actual hotel details"
+        "Short walk from JR Sendai Station West Exit & Loople Sendai bus",
+        "Great central base for Zuihoden, Aoba Castle, Shiroishi & Fox Village"
+      ]
+    },
+    {
+      "city": "Tokyo (Ueno)",
+      "name": "Tosei Hotel Cocone Ueno",
+      "dates": "Jan 5 – Jan 8 (3 Nights)",
+      "checkIn": "15:00",
+      "checkOut": "10:00",
+      "addressEn": "2-18-5 Higashiueno, Taito-ku, Tokyo 110-0015",
+      "addressJp": "〒110-0015 東京都台東区東上野2-18-5（トーセイホテル ココネ上野）",
+      "mapsUrl": "https://maps.google.com/?q=Tosei+Hotel+Cocone+Ueno+2-18-5+Higashiueno",
+      "notes": [
+        "~1–2 min walk from JR Ueno Station Hirokoji Exit & subway lines",
+        "Easy Ginza Line hop to Asakusa & Keisei Skyliner access to Narita"
+      ]
+    },
+    {
+      "city": "Narita Airport",
+      "name": "Narita Tobu Hotel Airport",
+      "dates": "Jan 8 – Jan 9 (1 Night)",
+      "checkIn": "15:00",
+      "checkOut": "11:00",
+      "addressEn": "320-1 Tokko, Narita-shi, Chiba 286-0106",
+      "addressJp": "〒286-0106 千葉県成田市取香320-1（成田東武ホテルエアポート）",
+      "mapsUrl": "https://maps.google.com/?q=Narita+Tobu+Hotel+Airport+320-1+Tokko+Narita",
+      "notes": [
+        "Free complimentary hotel shuttle bus to Narita Airport terminals (~5–10 min)",
+        "Relaxed final night right next to the airport before departure"
       ]
     }
   ],

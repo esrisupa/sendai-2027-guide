@@ -392,6 +392,24 @@ window.TRAVEL_GUIDE_DATA = {
           "image": "Asakusa/06_Sky_Deck_Alleys.jpg"
         }
       ]
+    },
+    {
+      "id": "kotoku-in",
+      "area": "Kamakura",
+      "title": "Kotoku-in Daibutsu",
+      "subtitle": "Iconic 11.35m Bronze Great Buddha",
+      "duration": "30 – 40 min",
+      "plannedTotal": 3,
+      "cover": "Kotoku_in/cover.jpg",
+      "cards": [
+        {
+          "number": "01",
+          "shortLabel": "Overview",
+          "title": "Overview & Walking Route",
+          "time": "30 – 40 min",
+          "image": "Kotoku_in/01_Overview_Route.jpg"
+        }
+      ]
     }
   ]
 };

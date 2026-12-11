@@ -204,20 +204,26 @@ html, body {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--gold-soft);
 }
 
 .view-heading {
   margin: 0;
-  font-size: 20px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px;
   font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ink);
 }
 
 .sample-pill {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
-  background: #F4EAD3;
-  color: var(--ink-muted);
-  padding: 4px 10px;
+  background: var(--gold-pill);
+  color: var(--ink);
+  padding: 5px 11px;
   border-radius: 999px;
 }
 
@@ -261,8 +267,8 @@ html, body {
 .timeline-item:last-child { border-bottom: none; padding-bottom: 0; }
 
 .time-col {
-  flex: 0 0 58px;
-  font-size: 12.5px;
+  flex: 0 0 62px;
+  font-size: 14px;
   font-weight: 800;
   color: var(--vermilion);
   padding-top: 2px;
@@ -271,19 +277,19 @@ html, body {
 .timeline-body { flex: 1; min-width: 0; }
 
 .timeline-title {
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 800;
-  margin-bottom: 3px;
+  margin-bottom: 4px;
 }
 
 .timeline-note {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--ink-muted);
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 .guide-jump-btn {
-  margin-top: 8px;
+  margin-top: 9px;
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -291,35 +297,35 @@ html, body {
   color: #FFFBF2;
   border: none;
   border-radius: 999px;
-  padding: 6px 12px;
-  font-size: 12px;
+  padding: 7px 14px;
+  font-size: 13px;
   font-weight: 700;
   cursor: pointer;
 }
 
 /* Hotels & Taxi Address Card */
 .jp-address-box {
-  margin-top: 10px;
+  margin-top: 12px;
   background: #FAF3E3;
   border: 1.5px dashed var(--gold);
   border-radius: 12px;
-  padding: 10px 12px;
+  padding: 11px 13px;
 }
 
 .jp-address-label {
-  font-size: 10.5px;
+  font-size: 11.5px;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--ink-muted);
-  margin-bottom: 3px;
+  margin-bottom: 4px;
 }
 
 .jp-address-text {
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 700;
   color: var(--ink);
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 .action-row {
@@ -336,23 +342,23 @@ html, body {
   background: var(--ink);
   color: #FFFBF2;
   text-decoration: none;
-  font-size: 12.5px;
+  font-size: 13.5px;
   font-weight: 700;
-  padding: 7px 13px;
+  padding: 8px 14px;
   border-radius: 999px;
 }
 
 .meta-list {
-  margin: 10px 0 0;
-  padding-left: 18px;
+  margin: 11px 0 0;
+  padding-left: 19px;
   color: var(--ink-muted);
-  font-size: 13px;
-  line-height: 1.45;
+  font-size: 14.5px;
+  line-height: 1.5;
 }
 
 /* Flight Card */
 .flight-route {
-  font-size: 19px;
+  font-size: 21px;
   font-weight: 800;
   margin: 4px 0 6px;
 }
@@ -360,11 +366,11 @@ html, body {
 .flight-times {
   display: flex;
   justify-content: space-between;
-  font-size: 14px;
+  font-size: 15.5px;
   font-weight: 700;
   background: #FAF3E3;
   border-radius: 10px;
-  padding: 8px 12px;
+  padding: 9px 12px;
   margin-top: 8px;
 }
 
@@ -610,16 +616,16 @@ html, body {
 
 .place-title {
   margin: 0;
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 800;
   line-height: 1.25;
 }
 
 .place-subtitle {
-  margin: 4px 0 0;
-  font-size: 13px;
+  margin: 5px 0 0;
+  font-size: 15px;
   color: var(--ink-muted);
-  line-height: 1.35;
+  line-height: 1.4;
 }
 
 .place-footer {
@@ -627,7 +633,7 @@ html, body {
   align-items: center;
   justify-content: space-between;
   margin-top: 10px;
-  font-size: 12px;
+  font-size: 13.5px;
   font-weight: 700;
   color: var(--ink-muted);
 }

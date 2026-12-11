@@ -1,5 +1,5 @@
 (() => {
-  const ASSET_V = 'v9';
+  const ASSET_V = 'v10';
   const withVer = (url) => (url ? `${url}?${ASSET_V}` : '');
 
   const state = {
@@ -510,7 +510,7 @@
     });
 
     try {
-      const cache = await caches.open('sendai-guide-v9');
+      const cache = await caches.open('sendai-guide-v10');
       await cache.addAll([...new Set(urls)]);
       els.offlineBtn.classList.add('is-ready');
       els.offlineLabel.textContent = 'Offline Ready ✓';

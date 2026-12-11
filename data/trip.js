@@ -4,7 +4,7 @@ window.TRIP_HUB_DATA = {
   "tripDates": "Dec 30, 2026 – Jan 9, 2027",
   "travelers": "3 Travelers",
   "hotelsBadge": "6 Stays • 10 Nights",
-  "itineraryBadge": "Dec 30 – Jan 3 Updated",
+  "itineraryBadge": "Dec 30 – Jan 4 Updated",
   "bookingsBadge": "Sample Layout",
   "itinerary": [
     {
@@ -182,23 +182,47 @@ window.TRIP_HUB_DATA = {
     },
     {
       "day": 6,
-      "date": "Jan 4, 2027 • Sample",
-      "region": "Miyagi",
-      "title": "Shiroishi Castle & Fox Village",
+      "date": "Jan 4, 2027",
+      "region": "Sendai → Miyagi",
+      "title": "Zao Fox Village & Shiroishi Castle",
       "items": [
         {
-          "time": "09:30",
+          "time": "08:00",
           "period": "Morning",
-          "title": "Shiroishi Castle",
-          "note": "Authentic wooden keep, History Museum & Sumaru Samurai House.",
-          "placeId": "shiroishi-castle"
+          "title": "Drive to Zao Fox Village",
+          "note": "Depart Sendai and head south toward Shiroishi's Mt. Zao foothills (~1 hr)."
+        },
+        {
+          "time": "09:00",
+          "period": "Morning",
+          "title": "Zao Fox Village",
+          "note": "Walk the snowy fox forest, Inari Torii feeding deck & fox holding session.",
+          "placeId": "zao-fox-village"
+        },
+        {
+          "time": "11:00",
+          "period": "Midday",
+          "title": "Drive to Shiroishi & Lunch",
+          "note": "Head down to Shiroishi town (~20–25 min) and enjoy lunch (try local Shiroishi Umen!)."
         },
         {
           "time": "13:00",
           "period": "Afternoon",
-          "title": "Zao Fox Village",
-          "note": "Fluffy winter foxes, Torii deck & holding session.",
-          "placeId": "zao-fox-village"
+          "title": "Shiroishi Castle",
+          "note": "Explore the Wooden Main Keep, History Museum & Sumaru Samurai House.",
+          "placeId": "shiroishi-castle"
+        },
+        {
+          "time": "15:00",
+          "period": "Afternoon",
+          "title": "Drive Back to Sendai",
+          "note": "Return north to Sendai (~50–60 min) and park near the hotel."
+        },
+        {
+          "time": "16:00",
+          "period": "Evening",
+          "title": "Shopping & Stroll Around Sendai Station",
+          "note": "Browse S-PAL Sendai, PARCO, AER & Clis Road arcade for souvenirs and dinner."
         }
       ]
     },

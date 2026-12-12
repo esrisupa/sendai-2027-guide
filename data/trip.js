@@ -13,6 +13,12 @@ window.TRIP_HUB_DATA = {
       "subtitle": "Timetable & Terminal 1 / 2 Bus Stop Map",
       "image": "docs/narita_tobu_shuttle.jpg",
       "pdf": "docs/narita_tobu_shuttle.pdf"
+    },
+    "zao-ski-pass": {
+      "id": "zao-ski-pass",
+      "title": "Zao Freizeitskischule Pass",
+      "subtitle": "Please show this to our instructors",
+      "image": "docs/zao_ski_lesson_pass.jpg"
     }
   },
   "itinerary": [
@@ -159,11 +165,15 @@ window.TRIP_HUB_DATA = {
       "title": "Kira's Ski Day & Yamagata Town",
       "items": [
         {
-          "time": "09:50",
+          "time": "09:45",
           "period": "Morning",
-          "title": "Drop Off Kira to Meet Ski Instructor",
-          "note": "Meet Kira's ski instructor at Zao Onsen Ski Resort at 09:50 sharp.",
-          "placeId": "zao-onsen-ski"
+          "title": "Drop Off Kira — Meet Ski Instructor",
+          "note": "Nakamori Slope, in front of Chuo Ropeway Station (No. 3) • Lessons: 09:50–11:50 & 13:30–15:30 (afternoon meet 13:25; lunch 11:50–13:25 supervised at resort).",
+          "placeId": "zao-onsen-ski",
+          "docId": "zao-ski-pass",
+          "docLabel": "Show to Instructor →",
+          "mapsUrl": "https://maps.app.goo.gl/YqPNCid22PoBFUes7",
+          "mapsLabel": "Meeting Point ↗"
         },
         {
           "time": "10:00",
@@ -621,6 +631,17 @@ window.TRIP_HUB_DATA = {
       "date": "Dec 30, 2026 (08:30) – Jan 5, 2027 (15:00)",
       "status": "Booked",
       "detail": "Pick up at Narita International Airport Rental Site • Confirm studless winter tires & ETC card."
+    },
+    {
+      "category": "Ski Lesson",
+      "title": "Zao Freizeitskischule — Kira's Ski Lesson",
+      "date": "Jan 2, 2027 • 09:50–11:50 & 13:30–15:30",
+      "status": "Booked",
+      "detail": "Meeting Time: 09:45 AM (Morning) / 1:25 PM (Afternoon) • Meeting Place: Nakamori Slope, in front of Chuo Ropeway Station (No. 3) • Lunch break 11:50–13:25 (supervised at resort).",
+      "mapsUrl": "https://maps.app.goo.gl/YqPNCid22PoBFUes7",
+      "mapsLabel": "Open Meeting Point ↗",
+      "docId": "zao-ski-pass",
+      "docLabel": "Show to Instructor"
     },
     {
       "category": "Activity",

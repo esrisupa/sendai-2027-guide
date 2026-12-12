@@ -1,5 +1,5 @@
 (() => {
-  const ASSET_V = 'v30';
+  const ASSET_V = 'v31';
   const withVer = (url) => (url ? `${url}?${ASSET_V}` : '');
 
   const state = {
@@ -187,7 +187,13 @@
           ? `<button class="guide-jump-btn" type="button" data-open-place="${linkedPlace.id}">${btnLabel}</button>`
           : '';
         const docBtnHtml = item.docId && state.trip.documents?.[item.docId]
-          ? `<button class="guide-jump-btn" type="button" data-open-doc="${item.docId}">${item.docLabel || 'Open Timetable →'}</button>`
+          ? `<button class="guide-jump-btn guide-jump-secondary" type="button" data-open-doc="${item.docId}">${item.docLabel || 'Open Timetable →'}</button>`
+          : '';
+        const mapsBtnHtml = item.mapsUrl
+          ? `<a class="guide-jump-btn guide-jump-outline" href="${item.mapsUrl}" target="_blank" rel="noopener">${item.mapsLabel || 'Open Map ↗'}</a>`
+          : '';
+        const actionsHtml = (placeBtnHtml || docBtnHtml || mapsBtnHtml)
+          ? `<div class="timeline-actions">${docBtnHtml}${mapsBtnHtml}${placeBtnHtml}</div>`
           : '';
         return `
           <div class="timeline-item">
@@ -195,7 +201,7 @@
             <div class="timeline-body">
               <div class="timeline-title">${item.title}</div>
               <div class="timeline-note">${item.note}</div>
-              ${placeBtnHtml}${docBtnHtml}
+              ${actionsHtml}
             </div>
           </div>
         `;
@@ -309,6 +315,15 @@
     (state.trip.bookings || []).forEach((b) => {
       const card = document.createElement('article');
       card.className = 'info-panel';
+      const mapsBtnHtml = b.mapsUrl
+        ? `<a class="action-link" href="${b.mapsUrl}" target="_blank" rel="noopener">${b.mapsLabel || 'Open in Google Maps ↗'}</a>`
+        : '';
+      const docBtnHtml = b.docId && state.trip.documents?.[b.docId]
+        ? `<button class="action-link action-link-secondary" type="button" data-open-doc="${b.docId}">${b.docLabel || 'View Document'}</button>`
+        : '';
+      const actionRowHtml = (mapsBtnHtml || docBtnHtml)
+        ? `<div class="action-row">${mapsBtnHtml}${docBtnHtml}</div>`
+        : '';
       card.innerHTML = `
         <div class="place-meta-top">
           <span class="area-tag">${b.category}</span>
@@ -317,7 +332,11 @@
         <h3 class="place-title" style="font-size:16px;">${b.title}</h3>
         <p class="place-subtitle">${b.date}</p>
         <p class="timeline-note" style="margin-top:6px;">${b.detail}</p>
+        ${actionRowHtml}
       `;
+      card.querySelectorAll('[data-open-doc]').forEach((btn) => {
+        btn.addEventListener('click', () => openDocument(btn.dataset.openDoc));
+      });
       els.bookingsList.appendChild(card);
     });
   }
@@ -573,7 +592,7 @@
     });
 
     try {
-      const cache = await caches.open('sendai-guide-v30');
+      const cache = await caches.open('sendai-guide-v31');
       await cache.addAll([...new Set(urls)]);
       els.offlineBtn.classList.add('is-ready');
       els.offlineLabel.textContent = 'Offline Ready ✓';

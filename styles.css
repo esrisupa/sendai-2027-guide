@@ -288,6 +288,13 @@ html, body {
   line-height: 1.45;
 }
 
+.timeline-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 9px;
+}
+
 .guide-jump-btn {
   margin-top: 9px;
   display: inline-flex;
@@ -298,9 +305,26 @@ html, body {
   border: none;
   border-radius: 999px;
   padding: 7px 14px;
+  font-family: inherit;
   font-size: 13px;
   font-weight: 700;
+  text-decoration: none;
   cursor: pointer;
+}
+
+.timeline-actions .guide-jump-btn {
+  margin-top: 0;
+}
+
+.guide-jump-secondary {
+  background: var(--vermilion);
+  color: #FFFBF2;
+}
+
+.guide-jump-outline {
+  background: transparent;
+  color: var(--ink);
+  border: 1.5px solid var(--gold);
 }
 
 /* Hotels & Taxi Address Card */

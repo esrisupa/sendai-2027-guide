@@ -1,5 +1,5 @@
 (() => {
-  const ASSET_V = 'v24';
+  const ASSET_V = 'v25';
   const withVer = (url) => (url ? `${url}?${ASSET_V}` : '');
 
   const state = {
@@ -70,6 +70,12 @@
 
   function init() {
     registerServiceWorker();
+
+    // Always bind navigation buttons first so taps work even if data partially loads
+    els.navButtons.forEach((btn) => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.nav));
+    });
+
     state.data = window.TRAVEL_GUIDE_DATA;
     state.trip = window.TRIP_HUB_DATA;
     if (!state.data) return;
@@ -77,16 +83,12 @@
     els.tripTitle.textContent = state.data.tripTitle || 'Travel Pocket Guide';
     els.tripSubtitle.textContent = state.data.tripSubtitle || '';
 
-    renderHome();
-    renderItinerary();
-    renderFilters();
-    renderPlaces();
-    renderHotels();
-    renderBookings();
-
-    els.navButtons.forEach((btn) => {
-      btn.addEventListener('click', () => switchTab(btn.dataset.nav));
-    });
+    try { renderHome(); } catch (e) { console.error('renderHome:', e); }
+    try { renderItinerary(); } catch (e) { console.error('renderItinerary:', e); }
+    try { renderFilters(); } catch (e) { console.error('renderFilters:', e); }
+    try { renderPlaces(); } catch (e) { console.error('renderPlaces:', e); }
+    try { renderHotels(); } catch (e) { console.error('renderHotels:', e); }
+    try { renderBookings(); } catch (e) { console.error('renderBookings:', e); }
 
     syncFromHash();
   }
@@ -106,7 +108,7 @@
     document.querySelectorAll('.bottom-nav .nav-tab').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.nav === tabName);
     });
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    window.scrollTo(0, 0);
   }
 
   function renderHome() {
@@ -511,7 +513,7 @@
     });
 
     try {
-      const cache = await caches.open('sendai-guide-v24');
+      const cache = await caches.open('sendai-guide-v25');
       await cache.addAll([...new Set(urls)]);
       els.offlineBtn.classList.add('is-ready');
       els.offlineLabel.textContent = 'Offline Ready ✓';

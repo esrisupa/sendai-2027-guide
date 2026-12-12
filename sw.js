@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sendai-guide-v29';
+const CACHE_NAME = 'sendai-guide-v30';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -7,7 +7,8 @@ const CORE_ASSETS = [
   './manifest.json',
   './icon.svg',
   './data/places.js',
-  './data/trip.js'
+  './data/trip.js',
+  './docs/narita_tobu_shuttle.jpg'
 ];
 
 self.addEventListener('install', (event) => {

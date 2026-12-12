@@ -6,6 +6,15 @@ window.TRIP_HUB_DATA = {
   "hotelsBadge": "6 Stays • 10 Nights",
   "itineraryBadge": "All 11 Days Live ✓",
   "bookingsBadge": "Vietnam Airlines • 4 Flights",
+  "documents": {
+    "narita-shuttle": {
+      "id": "narita-shuttle",
+      "title": "Narita Tobu Airport Shuttle",
+      "subtitle": "Timetable & Terminal 1 / 2 Bus Stop Map",
+      "image": "docs/narita_tobu_shuttle.jpg",
+      "pdf": "docs/narita_tobu_shuttle.pdf"
+    }
+  },
   "itinerary": [
     {
       "day": 1,
@@ -430,7 +439,9 @@ window.TRIP_HUB_DATA = {
           "time": "18:30",
           "period": "Evening",
           "title": "Arrive at Narita & Shuttle to Hotel",
-          "note": "Board the free Narita Tobu Hotel Airport shuttle bus and check in for the night."
+          "note": "Board the free Narita Tobu Hotel Airport shuttle bus — T1 1F Stop #16 or T2 1F Stop #25 (no T3 service; go via T2).",
+          "docId": "narita-shuttle",
+          "docLabel": "Shuttle Timetable & Map →"
         }
       ]
     },
@@ -444,7 +455,9 @@ window.TRIP_HUB_DATA = {
           "time": "06:30",
           "period": "Morning",
           "title": "Check-out & Hotel Shuttle to Narita T1",
-          "note": "Check out from Narita Tobu Hotel Airport and take the free shuttle to Terminal 1."
+          "note": "Board the free shuttle at the hotel entrance to Terminal 1 (~10–15 min; departs 06:00, 06:30, 07:00).",
+          "docId": "narita-shuttle",
+          "docLabel": "Shuttle Timetable & Map →"
         },
         {
           "time": "09:30",
@@ -541,9 +554,23 @@ window.TRIP_HUB_DATA = {
       "addressEn": "320-1 Tokko, Narita-shi, Chiba 286-0106",
       "addressJp": "〒286-0106 千葉県成田市取香320-1（成田東武ホテルエアポート）",
       "mapsUrl": "https://maps.google.com/?q=Narita+Tobu+Hotel+Airport+320-1+Tokko+Narita",
+      "docId": "narita-shuttle",
+      "shuttle": {
+        "title": "Free Airport Shuttle Bus",
+        "toHotel": [
+          "Terminal 1: Bus stop #16 on the 1st floor (1F)",
+          "Terminal 2: Bus stop #25 on the 1st floor (1F)",
+          "Terminal 3: No shuttle bus — take the terminal shuttle or walk to Terminal 2."
+        ],
+        "toAirport": [
+          "Board at the Hotel entrance (morning: 06:00, 06:30, 07:00)",
+          "Terminal 1: ~10–15 min • Terminal 2: ~3–5 min",
+          "Terminal 3: No shuttle bus — take the terminal shuttle or walk from Terminal 2."
+        ]
+      },
       "notes": [
-        "Free complimentary hotel shuttle bus to Narita Airport terminals (~5–10 min)",
-        "Relaxed final night right next to the airport before departure"
+        "Relaxed final night right next to Narita Airport before morning departure",
+        "After 14:00, hotel buses drop off at the airport arrival floor only"
       ]
     }
   ],
@@ -573,7 +600,9 @@ window.TRIP_HUB_DATA = {
       "date": "Jan 9, 2027",
       "depart": "09:30 NRT",
       "arrive": "14:05 SGN",
-      "terminal": "Narita Terminal 1 → Ho Chi Minh Terminal 2 • 3h 00m layover"
+      "terminal": "Narita Terminal 1 → Ho Chi Minh Terminal 2 • 3h 00m layover",
+      "docId": "narita-shuttle",
+      "docLabel": "Hotel Shuttle Timetable →"
     },
     {
       "leg": "Return 2 • VN607",

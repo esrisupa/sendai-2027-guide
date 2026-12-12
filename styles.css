@@ -342,10 +342,61 @@ html, body {
   background: var(--ink);
   color: #FFFBF2;
   text-decoration: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
   font-size: 13.5px;
   font-weight: 700;
   padding: 8px 14px;
   border-radius: 999px;
+}
+
+.action-link-secondary {
+  background: var(--vermilion);
+  color: #FFFBF2;
+}
+
+.action-link-outline {
+  background: transparent;
+  color: var(--ink);
+  border: 1.5px solid var(--gold);
+}
+
+.shuttle-box {
+  margin-top: 12px;
+  background: #F4F8FB;
+  border: 1.5px solid #C6DCEB;
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.shuttle-heading {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #1D4E78;
+  margin-bottom: 6px;
+}
+
+.shuttle-subhead {
+  font-size: 12.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  margin-top: 8px;
+  margin-bottom: 3px;
+}
+
+.shuttle-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink-muted);
+}
+
+.shuttle-list li + li {
+  margin-top: 2px;
 }
 
 .meta-list {

@@ -1,5 +1,5 @@
 (() => {
-  const ASSET_V = 'v29';
+  const ASSET_V = 'v30';
   const withVer = (url) => (url ? `${url}?${ASSET_V}` : '');
 
   const state = {
@@ -183,8 +183,11 @@
           ? state.data.places.find((p) => p.id === item.placeId && p.cards.length > 0)
           : null;
         const btnLabel = linkedPlace && linkedPlace.cards.length === 1 ? 'Open Map →' : 'Open Place Guide →';
-        const btnHtml = linkedPlace
+        const placeBtnHtml = linkedPlace
           ? `<button class="guide-jump-btn" type="button" data-open-place="${linkedPlace.id}">${btnLabel}</button>`
+          : '';
+        const docBtnHtml = item.docId && state.trip.documents?.[item.docId]
+          ? `<button class="guide-jump-btn" type="button" data-open-doc="${item.docId}">${item.docLabel || 'Open Timetable →'}</button>`
           : '';
         return `
           <div class="timeline-item">
@@ -192,7 +195,7 @@
             <div class="timeline-body">
               <div class="timeline-title">${item.title}</div>
               <div class="timeline-note">${item.note}</div>
-              ${btnHtml}
+              ${placeBtnHtml}${docBtnHtml}
             </div>
           </div>
         `;
@@ -214,6 +217,10 @@
       });
     });
 
+    panel.querySelectorAll('[data-open-doc]').forEach((btn) => {
+      btn.addEventListener('click', () => openDocument(btn.dataset.openDoc));
+    });
+
     els.itineraryList.appendChild(panel);
   }
 
@@ -225,6 +232,24 @@
       const card = document.createElement('article');
       card.className = 'info-panel';
       const notesHtml = (h.notes || []).map((n) => `<li>${n}</li>`).join('');
+      const shuttleHtml = h.shuttle
+        ? `
+          <div class="shuttle-box">
+            <div class="shuttle-heading">🚌 ${h.shuttle.title}</div>
+            <div class="shuttle-subhead">From Narita Airport → Hotel</div>
+            <ul class="shuttle-list">${(h.shuttle.toHotel || []).map((line) => `<li>${line}</li>`).join('')}</ul>
+            <div class="shuttle-subhead">From Hotel → Narita Airport</div>
+            <ul class="shuttle-list">${(h.shuttle.toAirport || []).map((line) => `<li>${line}</li>`).join('')}</ul>
+          </div>
+        `
+        : '';
+      const doc = h.docId ? state.trip.documents?.[h.docId] : null;
+      const docActionsHtml = doc
+        ? `
+          <button class="action-link action-link-secondary" type="button" data-open-doc="${doc.id}">Shuttle Timetable &amp; Map</button>
+          ${doc.pdf ? `<a class="action-link action-link-outline" href="${doc.pdf}" target="_blank" rel="noopener">PDF ↗</a>` : ''}
+        `
+        : '';
       card.innerHTML = `
         <div class="place-meta-top">
           <span class="area-tag">${h.city}</span>
@@ -237,11 +262,16 @@
           <div class="jp-address-label">Show to Taxi Driver (JP Address)</div>
           <div class="jp-address-text">${h.addressJp}</div>
         </div>
+        ${shuttleHtml}
         <ul class="meta-list">${notesHtml}</ul>
         <div class="action-row">
           <a class="action-link" href="${h.mapsUrl}" target="_blank" rel="noopener">Open in Google Maps ↗</a>
+          ${docActionsHtml}
         </div>
       `;
+      card.querySelectorAll('[data-open-doc]').forEach((btn) => {
+        btn.addEventListener('click', () => openDocument(btn.dataset.openDoc));
+      });
       els.hotelsList.appendChild(card);
     });
   }
@@ -253,6 +283,9 @@
     (state.trip.flights || []).forEach((f) => {
       const card = document.createElement('article');
       card.className = 'info-panel';
+      const docBtnHtml = f.docId && state.trip.documents?.[f.docId]
+        ? `<button class="guide-jump-btn" type="button" data-open-doc="${f.docId}">${f.docLabel || 'Open Timetable →'}</button>`
+        : '';
       card.innerHTML = `
         <div class="place-meta-top">
           <span class="area-tag">${f.leg}</span>
@@ -265,7 +298,11 @@
           <span>Arr: ${f.arrive}</span>
         </div>
         <p class="place-subtitle" style="margin-top:8px;">${f.terminal}</p>
+        ${docBtnHtml}
       `;
+      card.querySelectorAll('[data-open-doc]').forEach((btn) => {
+        btn.addEventListener('click', () => openDocument(btn.dataset.openDoc));
+      });
       els.bookingsList.appendChild(card);
     });
 
@@ -349,6 +386,25 @@
 
       els.placesGrid.appendChild(card);
     });
+  }
+
+  function openDocument(docId) {
+    const doc = state.trip?.documents?.[docId];
+    if (!doc) return;
+    const pseudoPlace = {
+      id: doc.id,
+      title: doc.title,
+      mapImage: null,
+      cards: [
+        {
+          number: '01',
+          shortLabel: 'Timetable & Map',
+          title: doc.subtitle || doc.title,
+          image: doc.image
+        }
+      ]
+    };
+    openViewer(pseudoPlace, 0, false);
   }
 
   function openViewer(place, index = 0, pushHash = true) {
@@ -512,9 +568,12 @@
       if (p.mapImage) urls.push(withVer(p.mapImage));
       p.cards.forEach((c) => urls.push(withVer(c.image)));
     });
+    Object.values(state.trip?.documents || {}).forEach((doc) => {
+      if (doc.image) urls.push(withVer(doc.image));
+    });
 
     try {
-      const cache = await caches.open('sendai-guide-v29');
+      const cache = await caches.open('sendai-guide-v30');
       await cache.addAll([...new Set(urls)]);
       els.offlineBtn.classList.add('is-ready');
       els.offlineLabel.textContent = 'Offline Ready ✓';

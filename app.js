@@ -1,5 +1,5 @@
 (() => {
-  const ASSET_V = 'v26';
+  const ASSET_V = 'v27';
   const withVer = (url) => (url ? `${url}?${ASSET_V}` : '');
 
   const state = {
@@ -160,9 +160,9 @@
     days.forEach((d) => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'filter-pill' + (d.day === state.selectedDay ? ' active' : '');
       const shortDate = (d.date || '').split(',')[0].trim();
-      btn.textContent = shortDate ? `Day ${d.day} • ${shortDate} (${d.region})` : `Day ${d.day} • ${d.region}`;
+      btn.className = 'filter-pill day-pill' + (d.day === state.selectedDay ? ' active' : '');
+      btn.innerHTML = `<span class="day-pill-top">Day ${d.day} • ${shortDate}</span><span class="day-pill-sub">${d.region}</span>`;
       btn.addEventListener('click', () => {
         state.selectedDay = d.day;
         renderItinerary();
@@ -514,7 +514,7 @@
     });
 
     try {
-      const cache = await caches.open('sendai-guide-v26');
+      const cache = await caches.open('sendai-guide-v27');
       await cache.addAll([...new Set(urls)]);
       els.offlineBtn.classList.add('is-ready');
       els.offlineLabel.textContent = 'Offline Ready ✓';

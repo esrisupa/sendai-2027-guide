@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sendai-guide-v23';
+const CACHE_NAME = 'sendai-guide-v24';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -37,13 +37,22 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Network-first for data/*.js so new cards/trip updates appear immediately when online
-  if (url.pathname.includes('/data/') && url.pathname.endsWith('.js')) {
+  // Network-first for HTML, CSS, JS & data so app updates appear immediately when online
+  const isAppShell =
+    request.mode === 'navigate' ||
+    url.pathname.endsWith('.html') ||
+    url.pathname.endsWith('.js') ||
+    url.pathname.endsWith('.css') ||
+    url.pathname.endsWith('/');
+
+  if (isAppShell) {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          const clone = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+          if (response && response.status === 200) {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+          }
           return response;
         })
         .catch(() => caches.match(request))

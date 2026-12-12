@@ -108,20 +108,38 @@ window.TRIP_HUB_DATA = {
       "day": 3,
       "date": "Jan 1, 2027",
       "region": "Ginzan → Zao",
-      "title": "Zao Onsen Ski & Snow Monsters",
+      "title": "Drive to Zao & Afternoon Ski",
       "items": [
         {
-          "time": "Morning",
+          "time": "09:30",
           "period": "Morning",
-          "title": "Check-out from Kosekiya Bekkan & Drive to Zao",
-          "note": "Placeholder — send your Jan 1 schedule anytime to update exact times."
+          "title": "Check-out & Prepare to Depart",
+          "note": "Check out from Kosekiya Bekkan in Ginzan Onsen and shuttle back to the car."
         },
         {
-          "time": "Afternoon",
+          "time": "10:00",
+          "period": "Morning",
+          "title": "Drive to Zao Onsen Ski Resort",
+          "note": "Scenic winter drive south to Mt. Zao (~1.5–2 hrs; stop for a quick lunch along the way)."
+        },
+        {
+          "time": "13:00",
           "period": "Afternoon",
-          "title": "Zao Onsen Ski Resort & Check-in at Le Vert Zao",
-          "note": "Ropeway to Jizo Summit, Snow Monsters & Zao Sulfur Onsen.",
+          "title": "Rent Ski Equipment & Lift Pass",
+          "note": "Get fitted for skis, boots & poles at the rental shop and grab your IC lift pass."
+        },
+        {
+          "time": "14:30",
+          "period": "Afternoon",
+          "title": "Start Skiing at Zao Onsen Ski Resort",
+          "note": "Warm up on the wide gentle slopes (note: upper lifts close around 15:30–16:00).",
           "placeId": "zao-onsen-ski"
+        },
+        {
+          "time": "17:00",
+          "period": "Evening",
+          "title": "Check-in at Le Vert Zao",
+          "note": "Park at the hotel, check in, and relax with dinner & Zao sulfur hot springs."
         }
       ]
     },

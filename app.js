@@ -1,5 +1,5 @@
 (() => {
-  const ASSET_V = 'v22';
+  const ASSET_V = 'v23';
   const withVer = (url) => (url ? `${url}?${ASSET_V}` : '');
 
   const state = {
@@ -179,8 +179,9 @@
         const linkedPlace = item.placeId
           ? state.data.places.find((p) => p.id === item.placeId && p.cards.length > 0)
           : null;
+        const btnLabel = linkedPlace.cards.length === 1 ? 'Open Map →' : 'Open Place Guide →';
         const btnHtml = linkedPlace
-          ? `<button class="guide-jump-btn" type="button" data-open-place="${linkedPlace.id}">Open Place Guide →</button>`
+          ? `<button class="guide-jump-btn" type="button" data-open-place="${linkedPlace.id}">${btnLabel}</button>`
           : '';
         return `
           <div class="timeline-item">
@@ -510,7 +511,7 @@
     });
 
     try {
-      const cache = await caches.open('sendai-guide-v22');
+      const cache = await caches.open('sendai-guide-v23');
       await cache.addAll([...new Set(urls)]);
       els.offlineBtn.classList.add('is-ready');
       els.offlineLabel.textContent = 'Offline Ready ✓';

@@ -311,19 +311,22 @@ window.TRIP_HUB_DATA = {
           "time": "10:00–12:30",
           "period": "Morning",
           "title": "Cat Street (Harajuku – Shibuya)",
-          "note": "Stroll the trendy pedestrian backstreet for photos, indie boutiques & cozy cafés."
+          "note": "Stroll the trendy pedestrian backstreet for photos, indie boutiques & cozy cafés.",
+          "placeId": "cat-street"
         },
         {
           "time": "12:30–16:30",
           "period": "Afternoon",
           "title": "Shibuya Shopping & Stroll",
-          "note": "Continue south into Shibuya for lunch, Shibuya Crossing, Scramble Square & Loft."
+          "note": "Continue south into Shibuya for lunch, Shibuya Crossing, Scramble Square & Loft.",
+          "placeId": "shibuya"
         },
         {
           "time": "16:30+",
           "period": "Evening",
           "title": "Shinjuku Evening Shopping & Dinner",
-          "note": "Explore Shinjuku shops & dinner spots (note: most shops close around 21:00–22:00)."
+          "note": "Explore Shinjuku shops & dinner spots (note: most shops close around 21:00–22:00).",
+          "placeId": "shinjuku"
         },
         {
           "time": "Night",
@@ -381,7 +384,8 @@ window.TRIP_HUB_DATA = {
           "time": "17:00",
           "period": "Evening",
           "title": "Akihabara Electric Town",
-          "note": "Evening stroll through anime, retro game, electronics & gachapon shops."
+          "note": "Evening stroll through anime, retro game, electronics & gachapon shops.",
+          "placeId": "akihabara"
         }
       ]
     },
@@ -413,7 +417,8 @@ window.TRIP_HUB_DATA = {
           "time": "12:00",
           "period": "Afternoon",
           "title": "Lunch & Shopping in Ginza",
-          "note": "Enjoy lunch and browse Uniqlo Ginza Flagship, Itoya stationery & Ginza Six."
+          "note": "Enjoy lunch and browse Uniqlo Ginza Flagship, Itoya stationery & Ginza Six.",
+          "placeId": "ginza"
         },
         {
           "time": "16:00",

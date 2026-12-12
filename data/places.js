@@ -394,6 +394,96 @@ window.TRAVEL_GUIDE_DATA = {
       ]
     },
     {
+      "id": "cat-street",
+      "area": "Tokyo",
+      "title": "Cat Street (Harajuku)",
+      "subtitle": "Boutiques, Cafés & Backstreet Map",
+      "duration": "2 – 2.5 hrs",
+      "plannedTotal": 1,
+      "cover": "Tokyo_Maps/Cat_Street_cover.jpg",
+      "cards": [
+        {
+          "number": "01",
+          "shortLabel": "Shopping Map",
+          "title": "Cat Street Shopping Map",
+          "time": "2 – 2.5 hrs",
+          "image": "Tokyo_Maps/Cat_Street_Map.jpg"
+        }
+      ]
+    },
+    {
+      "id": "shibuya",
+      "area": "Tokyo",
+      "title": "Shibuya Shopping",
+      "subtitle": "PARCO, Loft, Scramble & Station Map",
+      "duration": "3 – 4 hrs",
+      "plannedTotal": 1,
+      "cover": "Tokyo_Maps/Shibuya_cover.jpg",
+      "cards": [
+        {
+          "number": "01",
+          "shortLabel": "Shopping Map",
+          "title": "Shibuya Shopping Map",
+          "time": "3 – 4 hrs",
+          "image": "Tokyo_Maps/Shibuya_Map.jpg"
+        }
+      ]
+    },
+    {
+      "id": "shinjuku",
+      "area": "Tokyo",
+      "title": "Shinjuku Shopping",
+      "subtitle": "Department Stores, Yodobashi & 3D Cat Map",
+      "duration": "3 – 4 hrs",
+      "plannedTotal": 1,
+      "cover": "Tokyo_Maps/Shinjuku_cover.jpg",
+      "cards": [
+        {
+          "number": "01",
+          "shortLabel": "Shopping Map",
+          "title": "Shinjuku Shopping Map",
+          "time": "3 – 4 hrs",
+          "image": "Tokyo_Maps/Shinjuku_Map.jpg"
+        }
+      ]
+    },
+    {
+      "id": "akihabara",
+      "area": "Tokyo",
+      "title": "Akihabara Electric Town",
+      "subtitle": "Anime, Retro Games & Radio Kaikan Map",
+      "duration": "2 – 3 hrs",
+      "plannedTotal": 1,
+      "cover": "Tokyo_Maps/Akihabara_cover.jpg",
+      "cards": [
+        {
+          "number": "01",
+          "shortLabel": "Shopping Map",
+          "title": "Akihabara Shopping & Travel Map",
+          "time": "2 – 3 hrs",
+          "image": "Tokyo_Maps/Akihabara_Map.jpg"
+        }
+      ]
+    },
+    {
+      "id": "ginza",
+      "area": "Tokyo",
+      "title": "Ginza Shopping",
+      "subtitle": "Uniqlo, Itoya, Mitsukoshi & Ginza Six Map",
+      "duration": "3 – 4 hrs",
+      "plannedTotal": 1,
+      "cover": "Tokyo_Maps/Ginza_cover.jpg",
+      "cards": [
+        {
+          "number": "01",
+          "shortLabel": "Tourist Map",
+          "title": "Ginza Tourist Map",
+          "time": "3 – 4 hrs",
+          "image": "Tokyo_Maps/Ginza_Map.jpg"
+        }
+      ]
+    },
+    {
       "id": "kotoku-in",
       "area": "Kamakura",
       "title": "Kotoku-in Daibutsu",

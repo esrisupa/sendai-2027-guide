@@ -4,7 +4,7 @@ window.TRIP_HUB_DATA = {
   "tripDates": "Dec 29, 2026 – Jan 9, 2027",
   "travelers": "3 Travelers",
   "hotelsBadge": "6 Stays • 10 Nights",
-  "itineraryBadge": "Dec 30 – Jan 9 Updated",
+  "itineraryBadge": "All 11 Days Live ✓",
   "bookingsBadge": "Vietnam Airlines • 4 Flights",
   "itinerary": [
     {
@@ -305,13 +305,31 @@ window.TRIP_HUB_DATA = {
       "day": 8,
       "date": "Jan 6, 2027",
       "region": "Tokyo",
-      "title": "Tokyo Free Day (Placeholder)",
+      "title": "Cat Street, Shibuya & Shinjuku",
       "items": [
         {
-          "time": "All Day",
-          "period": "Daytime",
-          "title": "Tokyo Sightseeing & Shopping",
-          "note": "Placeholder for Jan 6 — send your Jan 6 plan anytime to update."
+          "time": "10:00–12:30",
+          "period": "Morning",
+          "title": "Cat Street (Harajuku – Shibuya)",
+          "note": "Stroll the trendy pedestrian backstreet for photos, indie boutiques & cozy cafés."
+        },
+        {
+          "time": "12:30–16:30",
+          "period": "Afternoon",
+          "title": "Shibuya Shopping & Stroll",
+          "note": "Continue south into Shibuya for lunch, Shibuya Crossing, Scramble Square & Loft."
+        },
+        {
+          "time": "16:30+",
+          "period": "Evening",
+          "title": "Shinjuku Evening Shopping & Dinner",
+          "note": "Explore Shinjuku shops & dinner spots (note: most shops close around 21:00–22:00)."
+        },
+        {
+          "time": "Night",
+          "period": "Night",
+          "title": "Return to Tosei Hotel Cocone Ueno",
+          "note": "Hop back on the JR Yamanote Line to Ueno once shopping wraps up."
         }
       ]
     },

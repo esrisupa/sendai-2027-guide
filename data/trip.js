@@ -150,17 +150,17 @@ window.TRIP_HUB_DATA = {
       "title": "Kira's Ski Day & Yamagata Town",
       "items": [
         {
-          "time": "08:30",
+          "time": "09:50",
           "period": "Morning",
-          "title": "Drop Off Kira for Skiing at Zao",
-          "note": "Drop Kira off at the ski lesson/slope area at Zao Onsen Ski Resort.",
+          "title": "Drop Off Kira to Meet Ski Instructor",
+          "note": "Meet Kira's ski instructor at Zao Onsen Ski Resort at 09:50 sharp.",
           "placeId": "zao-onsen-ski"
         },
         {
-          "time": "09:30",
+          "time": "10:00",
           "period": "Morning",
           "title": "Explore Yamagata City",
-          "note": "Drive down to Yamagata while Kira skis (Kajo Park / shopping & lunch around Yamagata Station)."
+          "note": "Separate and drive down to Yamagata from 10:00 onward while Kira skis."
         },
         {
           "time": "15:30",

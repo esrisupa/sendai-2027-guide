@@ -146,15 +146,39 @@ window.TRIP_HUB_DATA = {
     {
       "day": 4,
       "date": "Jan 2, 2027",
-      "region": "Zao Onsen",
-      "title": "Zao Ski Resort Full Day",
+      "region": "Zao & Yamagata",
+      "title": "Kira's Ski Day & Yamagata Town",
       "items": [
         {
-          "time": "All Day",
-          "period": "Daytime",
-          "title": "Zao Onsen Ski Resort",
-          "note": "Full day on the powder slopes & evening sulfur onsen (send Jan 2 details to customize).",
+          "time": "08:30",
+          "period": "Morning",
+          "title": "Drop Off Kira for Skiing at Zao",
+          "note": "Drop Kira off at the ski lesson/slope area at Zao Onsen Ski Resort.",
           "placeId": "zao-onsen-ski"
+        },
+        {
+          "time": "09:30",
+          "period": "Morning",
+          "title": "Explore Yamagata City",
+          "note": "Drive down to Yamagata while Kira skis (Kajo Park / shopping & lunch around Yamagata Station)."
+        },
+        {
+          "time": "15:30",
+          "period": "Afternoon",
+          "title": "Pick Up Kira (Strict 15:30 Cutoff!)",
+          "note": "Must arrive by 15:30 sharp to pick up Kira and avoid late-pickup penalty fees."
+        },
+        {
+          "time": "By 17:00",
+          "period": "Evening",
+          "title": "Return Rental Ski Equipment",
+          "note": "Return all rented skis, boots & poles to the rental shop before 17:00."
+        },
+        {
+          "time": "Evening",
+          "period": "Evening",
+          "title": "Dinner at Le Vert Zao",
+          "note": "Enjoy dinner at the hotel at your reserved dining time & unwind in the onsen."
         }
       ]
     },

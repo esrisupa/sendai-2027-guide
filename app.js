@@ -1,5 +1,5 @@
 (() => {
-  const ASSET_V = 'v31';
+  const ASSET_V = 'v32';
   const withVer = (url) => (url ? `${url}?${ASSET_V}` : '');
 
   const state = {
@@ -8,6 +8,7 @@
     activeTab: 'home',
     selectedArea: 'All',
     selectedDay: 1,
+    selectedBookingTab: 'All',
     activePlace: null,
     activeIndex: 0,
     isMapOpen: false,
@@ -50,6 +51,7 @@
     hotelsList: document.getElementById('hotels-list'),
     hotelsBadge: document.getElementById('hotels-badge'),
 
+    bookingFilters: document.getElementById('booking-filters'),
     bookingsList: document.getElementById('bookings-list'),
     bookingsBadge: document.getElementById('bookings-badge'),
 
@@ -284,54 +286,86 @@
 
   function renderBookings() {
     if (!state.trip) return;
-    els.bookingsList.innerHTML = '';
-
-    (state.trip.flights || []).forEach((f) => {
-      const card = document.createElement('article');
-      card.className = 'info-panel';
-      const docBtnHtml = f.docId && state.trip.documents?.[f.docId]
-        ? `<button class="guide-jump-btn" type="button" data-open-doc="${f.docId}">${f.docLabel || 'Open Timetable →'}</button>`
-        : '';
-      card.innerHTML = `
-        <div class="place-meta-top">
-          <span class="area-tag">${f.leg}</span>
-          <span class="card-count-badge">${f.date}</span>
-        </div>
-        <div class="flight-route">${f.route}</div>
-        <div class="place-subtitle">${f.airline}</div>
-        <div class="flight-times">
-          <span>Dep: ${f.depart}</span>
-          <span>Arr: ${f.arrive}</span>
-        </div>
-        <p class="place-subtitle" style="margin-top:8px;">${f.terminal}</p>
-        ${docBtnHtml}
-      `;
-      card.querySelectorAll('[data-open-doc]').forEach((btn) => {
-        btn.addEventListener('click', () => openDocument(btn.dataset.openDoc));
+    const bookingTabs = ['All', 'Flights', 'Car Rental', 'Ski & Activities'];
+    if (els.bookingFilters) {
+      els.bookingFilters.innerHTML = '';
+      bookingTabs.forEach((tab) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'filter-pill' + (tab === state.selectedBookingTab ? ' active' : '');
+        btn.textContent = tab;
+        btn.addEventListener('click', () => {
+          state.selectedBookingTab = tab;
+          renderBookings();
+        });
+        els.bookingFilters.appendChild(btn);
       });
-      els.bookingsList.appendChild(card);
+    }
+
+    els.bookingsList.innerHTML = '';
+    const activeTab = state.selectedBookingTab;
+
+    if (activeTab === 'All' || activeTab === 'Flights') {
+      (state.trip.flights || []).forEach((f) => {
+        const card = document.createElement('article');
+        card.className = 'info-panel';
+        const docBtnHtml = f.docId && state.trip.documents?.[f.docId]
+          ? `<button class="guide-jump-btn guide-jump-secondary" type="button" data-open-doc="${f.docId}">${f.docLabel || 'Open Timetable →'}</button>`
+          : '';
+        card.innerHTML = `
+          <div class="place-meta-top">
+            <span class="area-tag">${f.leg}</span>
+            <span class="card-count-badge">${f.date}</span>
+          </div>
+          <div class="flight-route">${f.route}</div>
+          <div class="place-subtitle">${f.airline}</div>
+          <div class="flight-times">
+            <span>Dep: ${f.depart}</span>
+            <span>Arr: ${f.arrive}</span>
+          </div>
+          <p class="place-subtitle" style="margin-top:8px;">${f.terminal}</p>
+          ${docBtnHtml}
+        `;
+        card.querySelectorAll('[data-open-doc]').forEach((btn) => {
+          btn.addEventListener('click', () => openDocument(btn.dataset.openDoc));
+        });
+        els.bookingsList.appendChild(card);
+      });
+    }
+
+    const filteredBookings = (state.trip.bookings || []).filter((b) => {
+      if (activeTab === 'All') return true;
+      if (activeTab === 'Flights') return false;
+      return (b.tab || b.category) === activeTab;
     });
 
-    (state.trip.bookings || []).forEach((b) => {
+    filteredBookings.forEach((b) => {
       const card = document.createElement('article');
       card.className = 'info-panel';
+      const specsHtml = b.specs && b.specs.length
+        ? `<dl class="booking-specs">${b.specs.map((s) => `<div class="spec-row"><dt>${s.label}</dt><dd>${s.value}</dd></div>`).join('')}</dl>`
+        : '';
+      const linksHtml = (b.links || [])
+        .map((l) => `<a class="action-link" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`)
+        .join('');
       const mapsBtnHtml = b.mapsUrl
         ? `<a class="action-link" href="${b.mapsUrl}" target="_blank" rel="noopener">${b.mapsLabel || 'Open in Google Maps ↗'}</a>`
         : '';
       const docBtnHtml = b.docId && state.trip.documents?.[b.docId]
         ? `<button class="action-link action-link-secondary" type="button" data-open-doc="${b.docId}">${b.docLabel || 'View Document'}</button>`
         : '';
-      const actionRowHtml = (mapsBtnHtml || docBtnHtml)
-        ? `<div class="action-row">${mapsBtnHtml}${docBtnHtml}</div>`
+      const actionRowHtml = (linksHtml || mapsBtnHtml || docBtnHtml)
+        ? `<div class="action-row">${linksHtml}${mapsBtnHtml}${docBtnHtml}</div>`
         : '';
       card.innerHTML = `
         <div class="place-meta-top">
           <span class="area-tag">${b.category}</span>
           <span class="card-count-badge">${b.status}</span>
         </div>
-        <h3 class="place-title" style="font-size:16px;">${b.title}</h3>
+        <h3 class="place-title" style="font-size:17px;">${b.title}</h3>
         <p class="place-subtitle">${b.date}</p>
         <p class="timeline-note" style="margin-top:6px;">${b.detail}</p>
+        ${specsHtml}
         ${actionRowHtml}
       `;
       card.querySelectorAll('[data-open-doc]').forEach((btn) => {
@@ -592,7 +626,7 @@
     });
 
     try {
-      const cache = await caches.open('sendai-guide-v31');
+      const cache = await caches.open('sendai-guide-v32');
       await cache.addAll([...new Set(urls)]);
       els.offlineBtn.classList.add('is-ready');
       els.offlineLabel.textContent = 'Offline Ready ✓';

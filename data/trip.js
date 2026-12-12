@@ -5,7 +5,7 @@ window.TRIP_HUB_DATA = {
   "travelers": "3 Travelers",
   "hotelsBadge": "6 Stays • 10 Nights",
   "itineraryBadge": "All 11 Days Live ✓",
-  "bookingsBadge": "Vietnam Airlines • 4 Flights",
+  "bookingsBadge": "4 Flights • Car • Ski",
   "documents": {
     "narita-shuttle": {
       "id": "narita-shuttle",
@@ -309,7 +309,7 @@ window.TRIP_HUB_DATA = {
           "time": "15:00",
           "period": "Afternoon",
           "title": "Return Rental Car & Check-in at Tosei Hotel Cocone Ueno",
-          "note": "Drop off the ORIX rental car in Tokyo, then check in at Ueno."
+          "note": "Drop off ORIX rental car at Akihabara Station Rental Site (booking valid until 20:00), then check in at Ueno."
         },
         {
           "time": "16:00",
@@ -627,13 +627,29 @@ window.TRIP_HUB_DATA = {
   "bookings": [
     {
       "category": "Car Rental",
-      "title": "ORIX Rent-A-Car (Narita → Tokyo)",
-      "date": "Dec 30, 2026 (08:30) – Jan 5, 2027 (15:00)",
-      "status": "Booked",
-      "detail": "Pick up at Narita International Airport Rental Site • Confirm studless winter tires & ETC card."
+      "tab": "Car Rental",
+      "title": "ORIX Rent-A-Car (Narita → Akihabara)",
+      "date": "Dec 30, 2026 (08:30) – Jan 5, 2027 (20:00)",
+      "status": "Ref: W8066845",
+      "detail": "RB CLASS Nonsmoking • Studless Snow Tire (RV & Minivan) • 3 Adults",
+      "specs": [
+        { "label": "Reservation No.", "value": "W8066845" },
+        { "label": "Booked On", "value": "2026-10-06 20:30:27" },
+        { "label": "Pick-up", "value": "Narita International Airport Rental Site (Dec 30, 08:30)" },
+        { "label": "Drop-off", "value": "Akihabara Station Rental Site (Jan 5, by 20:00)" },
+        { "label": "Vehicle Class", "value": "RB CLASS • Nonsmoking • Studless Snow Tire (RV & Minivan)" },
+        { "label": "Passengers", "value": "3 Adults, 0 Children (No child seats)" },
+        { "label": "ETC Card", "value": "Yes (Included)" },
+        { "label": "Coverage", "value": "CDW (Joined) • RAP Assistance Pack (Joined)" }
+      ],
+      "links": [
+        { "label": "Pick-up Map (Narita) ↗", "url": "https://maps.google.com/?q=ORIX+Rent-A-Car+Narita+International+Airport" },
+        { "label": "Drop-off Map (Akihabara) ↗", "url": "https://maps.google.com/?q=ORIX+Rent-A-Car+Akihabara+Station+Tokyo" }
+      ]
     },
     {
       "category": "Ski Lesson",
+      "tab": "Ski & Activities",
       "title": "Zao Freizeitskischule — Kira's Ski Lesson",
       "date": "Jan 2, 2027 • 09:50–11:50 & 13:30–15:30",
       "status": "Booked",
@@ -645,6 +661,7 @@ window.TRIP_HUB_DATA = {
     },
     {
       "category": "Activity",
+      "tab": "Ski & Activities",
       "title": "Zao Ski Rentals & Lift IC Pass",
       "date": "Jan 1 – Jan 2, 2027",
       "status": "On-site",

@@ -140,8 +140,8 @@ window.TRIP_HUB_DATA = {
         {
           "time": "13:00",
           "period": "Afternoon",
-          "title": "Rent Ski Equipment & Lift Pass",
-          "note": "Get fitted for skis, boots & poles at the rental shop and grab your IC lift pass."
+          "title": "Pick Up Ski Gear at Salomon Station Zao & Lift Pass",
+          "note": "Pick up pre-booked ski & wear sets at Salomon Station Zao (Central Station) and buy Lift IC pass."
         },
         {
           "time": "14:30",
@@ -190,8 +190,8 @@ window.TRIP_HUB_DATA = {
         {
           "time": "By 17:00",
           "period": "Evening",
-          "title": "Return Rental Ski Equipment",
-          "note": "Return all rented skis, boots & poles to the rental shop before 17:00."
+          "title": "Return Ski Gear to Salomon Station Zao",
+          "note": "Return all rented skis, boots, poles & ski wear to Salomon Station Zao (Central Station) before 17:00."
         },
         {
           "time": "Evening",
@@ -660,12 +660,21 @@ window.TRIP_HUB_DATA = {
       "docLabel": "Show to Instructor"
     },
     {
-      "category": "Activity",
+      "category": "Ski Rental",
       "tab": "Ski & Activities",
-      "title": "Zao Ski Rentals & Lift IC Pass",
-      "date": "Jan 1 – Jan 2, 2027",
-      "status": "On-site",
-      "detail": "Buy lift IC pass and rent ski gear near Zao Ropeway / base station."
+      "title": "Salomon Station Zao — Ski & Wear Rental",
+      "date": "Jan 1 – Jan 2, 2027 • Central Station",
+      "status": "Booked",
+      "detail": "Pre-booked ski & wear rental for Guest 1 (keep Booking Ref in Email / Phone Notes). Buy Lift IC pass on-site at the base station.",
+      "specs": [
+        { "label": "Confirmed Total", "value": "¥18,525 (Ski Set ¥13,100 + Wear Set ¥8,000, discounted)" },
+        { "label": "Pickup", "value": "Jan 1, 2027 • Central Station (Salomon Station Zao)" },
+        { "label": "Return", "value": "Jan 2, 2027 (by 17:00) • Central Station" },
+        { "label": "Ski Set (Adult, Regular)", "value": "Skis: 145 cm • Boots: 27/27.5 cm • Poles: fitted in store" },
+        { "label": "Wear Set (Adult)", "value": "Jacket: S • Pants: S" }
+      ],
+      "mapsUrl": "https://maps.google.com/?q=Salomon+Station+Zao+Central+Station+Yamagata",
+      "mapsLabel": "Open Rental Shop Map ↗"
     },
     {
       "category": "Insurance & SOS",

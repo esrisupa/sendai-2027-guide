@@ -489,6 +489,83 @@ html, body {
   line-height: 1.35;
 }
 
+.specs-heading {
+  margin-top: 14px;
+  margin-bottom: -6px;
+  font-size: 12.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink);
+}
+
+.sos-call-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.sos-call-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border-radius: 12px;
+  background: #FAF3E3;
+  border: 1.5px solid var(--gold);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.sos-call-btn.is-primary {
+  width: 100%;
+  background: var(--vermilion);
+  border-color: var(--vermilion);
+  color: #FFFBF2;
+  font-size: 15.5px;
+  padding: 11px 16px;
+}
+
+.sos-steps-box {
+  margin-top: 12px;
+  background: #FDF6F5;
+  border: 1.5px solid #E7C3BD;
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.sos-subhead {
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--vermilion);
+  margin-bottom: 6px;
+}
+
+.sos-steps-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 14px;
+  line-height: 1.48;
+  color: var(--ink);
+}
+
+.sos-steps-list li + li {
+  margin-top: 6px;
+}
+
+.booking-footnote {
+  margin: 10px 0 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--ink-muted);
+}
+
 /* Sticky Bottom Navigation Bar */
 .bottom-nav {
   position: fixed;

@@ -1,5 +1,5 @@
 (() => {
-  const ASSET_V = 'v32';
+  const ASSET_V = 'v33';
   const withVer = (url) => (url ? `${url}?${ASSET_V}` : '');
 
   const state = {
@@ -286,7 +286,7 @@
 
   function renderBookings() {
     if (!state.trip) return;
-    const bookingTabs = ['All', 'Flights', 'Car Rental', 'Ski & Activities'];
+    const bookingTabs = ['All', 'Flights', 'Car Rental', 'Ski & Activities', 'Insurance & SOS'];
     if (els.bookingFilters) {
       els.bookingFilters.innerHTML = '';
       bookingTabs.forEach((tab) => {
@@ -342,8 +342,17 @@
     filteredBookings.forEach((b) => {
       const card = document.createElement('article');
       card.className = 'info-panel';
+      const callHtml = b.callLinks && b.callLinks.length
+        ? `<div class="sos-call-row">${b.callLinks.map((c) => `<a class="sos-call-btn${c.primary ? ' is-primary' : ''}" href="tel:${c.tel}">${c.label}</a>`).join('')}</div>`
+        : '';
+      const stepsHtml = b.steps && b.steps.length
+        ? `<div class="sos-steps-box">${b.stepsTitle ? `<div class="sos-subhead">${b.stepsTitle}</div>` : ''}<ul class="sos-steps-list">${b.steps.map((st) => `<li>${st}</li>`).join('')}</ul></div>`
+        : '';
       const specsHtml = b.specs && b.specs.length
-        ? `<dl class="booking-specs">${b.specs.map((s) => `<div class="spec-row"><dt>${s.label}</dt><dd>${s.value}</dd></div>`).join('')}</dl>`
+        ? `${b.specsTitle ? `<div class="specs-heading">${b.specsTitle}</div>` : ''}<dl class="booking-specs">${b.specs.map((s) => `<div class="spec-row"><dt>${s.label}</dt><dd>${s.value}</dd></div>`).join('')}</dl>`
+        : '';
+      const footnoteHtml = b.footnote
+        ? `<p class="booking-footnote">${b.footnote}</p>`
         : '';
       const linksHtml = (b.links || [])
         .map((l) => `<a class="action-link" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`)
@@ -365,7 +374,10 @@
         <h3 class="place-title" style="font-size:17px;">${b.title}</h3>
         <p class="place-subtitle">${b.date}</p>
         <p class="timeline-note" style="margin-top:6px;">${b.detail}</p>
+        ${callHtml}
+        ${stepsHtml}
         ${specsHtml}
+        ${footnoteHtml}
         ${actionRowHtml}
       `;
       card.querySelectorAll('[data-open-doc]').forEach((btn) => {
@@ -626,7 +638,7 @@
     });
 
     try {
-      const cache = await caches.open('sendai-guide-v32');
+      const cache = await caches.open('sendai-guide-v33');
       await cache.addAll([...new Set(urls)]);
       els.offlineBtn.classList.add('is-ready');
       els.offlineLabel.textContent = 'Offline Ready ✓';

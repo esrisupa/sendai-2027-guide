@@ -5,7 +5,7 @@ window.TRIP_HUB_DATA = {
   "travelers": "3 Travelers",
   "hotelsBadge": "6 Stays • 10 Nights",
   "itineraryBadge": "All 11 Days Live ✓",
-  "bookingsBadge": "4 Flights • Car • Ski",
+  "bookingsBadge": "Flights • Car • Ski • SOS",
   "documents": {
     "narita-shuttle": {
       "id": "narita-shuttle",
@@ -666,6 +666,45 @@ window.TRIP_HUB_DATA = {
       "date": "Jan 1 – Jan 2, 2027",
       "status": "On-site",
       "detail": "Buy lift IC pass and rent ski gear near Zao Ropeway / base station."
+    },
+    {
+      "category": "Insurance & SOS",
+      "tab": "Insurance & SOS",
+      "title": "MSIG Worldwide Plus (EASY 2) — Emergency Guide",
+      "date": "Coverage: Dec 29, 2026 – Jan 9, 2027",
+      "status": "24h Assist",
+      "detail": "Quick emergency contacts, claim steps & key coverage limits. Keep Policy No. & individual certificates in Phone Notes / LINE Album.",
+      "callLinks": [
+        { "label": "📞 MSIG Assist 24h: +66 2 039 5704", "tel": "+6620395704", "primary": true },
+        { "label": "🚑 Ambulance / Fire: 119", "tel": "119" },
+        { "label": "🚓 Police: 110", "tel": "110" }
+      ],
+      "stepsTitle": "What to Do in an Emergency",
+      "steps": [
+        "Severe / Medical Emergency: Call 119 first, then call MSIG Assist immediately. Give your name + policy number and request a hospital guarantee of payment.",
+        "Minor Illness: Use the MorDee app for a 15-min teleconsultation (1 per trip; prescribed medicine up to ฿5,000/trip). Install MorDee & select MSIG before departure.",
+        "Lost / Stolen Items: Report to local police and obtain an official police report.",
+        "Baggage / Flight Delay: Request an official written certificate from the airline.",
+        "Always Keep: Receipts, medical certificates, boarding passes & photos of any damage."
+      ],
+      "specsTitle": "Key Coverage Limits (THB)",
+      "specs": [
+        { "label": "Medical Expenses", "value": "Up to ฿3,000,000* (Follow-up in Thailand max ฿150,000 / 21 days)" },
+        { "label": "Emergency Evacuation", "value": "Up to ฿3,000,000 (Pre-existing condition: ฿150,000)" },
+        { "label": "Repatriation of Remains", "value": "Up to ฿2,000,000 (Pre-existing condition: ฿100,000)" },
+        { "label": "Accidental Death / Disability", "value": "Up to ฿4,000,000*" },
+        { "label": "Personal Liability", "value": "Up to ฿3,000,000" },
+        { "label": "Trip Cancellation / Curtailment", "value": "Up to ฿300,000 (separate limit each)" },
+        { "label": "Flight Delay", "value": "Up to ฿25,000 (฿5,000 per 6 hrs; cancel w/o replacement: ฿5,000)" },
+        { "label": "Baggage Delay", "value": "Up to ฿25,000 (฿5,000 per 6 hrs)" },
+        { "label": "Missed Connection", "value": "Up to ฿10,000 (฿2,000 per 6 hrs)" },
+        { "label": "Baggage / Personal Property", "value": "Up to ฿40,000 (฿5,000 per item/pair; ฿1,000 deductible)" },
+        { "label": "Laptop", "value": "Up to ฿25,000 (฿2,000 deductible)" },
+        { "label": "Personal Money", "value": "Up to ฿4,000 (฿1,000 deductible)" },
+        { "label": "Travel Documents (Passport)", "value": "Up to ฿20,000" },
+        { "label": "Rental Car Excess", "value": "Up to ฿20,000" }
+      ],
+      "footnote": "* Figures marked with * apply to Insured #1; check individual certificates for age-based limits. Summary only — refer to official MSIG policy terms."
     }
   ]
 };

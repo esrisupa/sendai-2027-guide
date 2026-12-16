@@ -370,8 +370,15 @@ window.TRIP_HUB_DATA = {
         {
           "time": "08:30",
           "period": "Morning",
-          "title": "Hasedera Temple & Kotoku-in Daibutsu",
-          "note": "Morning coastal visit to Hasedera's ocean view & the 11.35m Great Buddha.",
+          "title": "Hasedera Temple",
+          "note": "Morning coastal visit to Kannon Hall, Miharashi Ocean View Deck & Benten Cave.",
+          "placeId": "hasedera"
+        },
+        {
+          "time": "10:00",
+          "period": "Morning",
+          "title": "Kotoku-in Great Buddha (Daibutsu)",
+          "note": "7-min walk from Hasedera to the iconic 11.35m open-air bronze Great Buddha.",
           "placeId": "kotoku-in"
         },
         {

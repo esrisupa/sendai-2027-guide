@@ -498,6 +498,59 @@ window.TRAVEL_GUIDE_DATA = {
           "title": "Overview & Walking Route",
           "time": "30 – 40 min",
           "image": "Kotoku_in/01_Overview_Route.jpg"
+        },
+        {
+          "number": "02",
+          "shortLabel": "Great Buddha",
+          "title": "The Great Buddha",
+          "time": "20 – 25 min",
+          "image": "Kotoku_in/02_Great_Buddha.jpg"
+        },
+        {
+          "number": "03",
+          "shortLabel": "Inside",
+          "title": "Inside the Buddha",
+          "time": "10 – 15 min",
+          "image": "Kotoku_in/03_Inside_Buddha.jpg"
+        }
+      ]
+    },
+    {
+      "id": "hasedera",
+      "area": "Kamakura",
+      "title": "Hasedera Temple",
+      "subtitle": "11-Headed Kannon, Sagami Bay Deck & Benten Cave",
+      "duration": "1 – 1.5 hrs",
+      "plannedTotal": 4,
+      "cover": "Hasedera/cover.jpg",
+      "cards": [
+        {
+          "number": "01",
+          "shortLabel": "Overview",
+          "title": "Overview & Walking Route",
+          "time": "1 – 1.5 hrs",
+          "image": "Hasedera/01_Overview_Route.jpg"
+        },
+        {
+          "number": "02",
+          "shortLabel": "Kannon Hall",
+          "title": "Kannon Hall & Museum",
+          "time": "20 – 25 min",
+          "image": "Hasedera/02_Kannon_Hall.jpg"
+        },
+        {
+          "number": "03",
+          "shortLabel": "Ocean View",
+          "title": "Miharashi Ocean View",
+          "time": "15 – 20 min",
+          "image": "Hasedera/03_Ocean_View.jpg"
+        },
+        {
+          "number": "04",
+          "shortLabel": "Benten Cave",
+          "title": "Benten Cave & Jizo",
+          "time": "20 – 25 min",
+          "image": "Hasedera/04_Benten_Cave_Jizo.jpg"
         }
       ]
     },
@@ -508,8 +561,17 @@ window.TRAVEL_GUIDE_DATA = {
       "subtitle": "Grand Shrine, Genpei Ponds & Komachi-dori",
       "duration": "1 – 1.5 hrs",
       "plannedTotal": 4,
-      "cover": "",
-      "cards": []
+      "cover": "Tsurugaoka_Hachimangu/cover.jpg",
+      "mapImage": "Tsurugaoka_Hachimangu/map.jpg",
+      "cards": [
+        {
+          "number": "01",
+          "shortLabel": "Overview",
+          "title": "Overview & Walking Route",
+          "time": "1 – 1.5 hrs",
+          "image": "Tsurugaoka_Hachimangu/01_Overview_Route.jpg"
+        }
+      ]
     }
   ]
 };

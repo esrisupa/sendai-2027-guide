@@ -523,6 +523,7 @@ window.TRAVEL_GUIDE_DATA = {
       "duration": "1 – 1.5 hrs",
       "plannedTotal": 4,
       "cover": "Hasedera/cover.jpg",
+      "mapImage": "Hasedera/map.jpg",
       "cards": [
         {
           "number": "01",
@@ -570,6 +571,27 @@ window.TRAVEL_GUIDE_DATA = {
           "title": "Overview & Walking Route",
           "time": "1 – 1.5 hrs",
           "image": "Tsurugaoka_Hachimangu/01_Overview_Route.jpg"
+        },
+        {
+          "number": "02",
+          "shortLabel": "Genpei Ponds",
+          "title": "Genpei Ponds & Bridge",
+          "time": "15 – 20 min",
+          "image": "Tsurugaoka_Hachimangu/02_Genpei_Ponds.jpg"
+        },
+        {
+          "number": "03",
+          "shortLabel": "Sanctuary",
+          "title": "Maiden & Sanctuary",
+          "time": "20 – 25 min",
+          "image": "Tsurugaoka_Hachimangu/03_Maiden_Sanctuary.jpg"
+        },
+        {
+          "number": "04",
+          "shortLabel": "Komachi-dori",
+          "title": "Komachi-dori & Wakamiya",
+          "time": "25 – 35 min",
+          "image": "Tsurugaoka_Hachimangu/04_Komachi_Wakamiya.jpg"
         }
       ]
     }

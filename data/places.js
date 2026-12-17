@@ -261,6 +261,24 @@ window.TRAVEL_GUIDE_DATA = {
       ]
     },
     {
+      "id": "sendai-station",
+      "area": "Sendai",
+      "title": "Sendai Station Shopping",
+      "subtitle": "Hotel Keihan, Mont-bell, S-PAL, PARCO & Asaichi Map",
+      "duration": "2 – 3 hrs",
+      "plannedTotal": 1,
+      "cover": "Sendai_Station/cover.jpg",
+      "cards": [
+        {
+          "number": "01",
+          "shortLabel": "Shopping Map",
+          "title": "Sendai Station Shopping Map",
+          "time": "2 – 3 hrs",
+          "image": "Sendai_Station/Sendai_Station_Map.jpg"
+        }
+      ]
+    },
+    {
       "id": "zao-fox-village",
       "area": "Miyagi",
       "title": "Zao Fox Village",

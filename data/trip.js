@@ -237,7 +237,8 @@ window.TRIP_HUB_DATA = {
           "time": "Evening",
           "period": "Evening",
           "title": "Explore Around Sendai Station",
-          "note": "Stroll S-PAL Sendai, Clis Road shopping arcade & enjoy Sendai Gyutan dinner."
+          "note": "Stroll S-PAL Sendai, Clis Road shopping arcade, Mont-bell Sendai & enjoy Sendai Gyutan dinner.",
+          "placeId": "sendai-station"
         }
       ]
     },
@@ -283,7 +284,8 @@ window.TRIP_HUB_DATA = {
           "time": "16:00",
           "period": "Evening",
           "title": "Shopping & Stroll Around Sendai Station",
-          "note": "Browse S-PAL Sendai, PARCO, AER & Clis Road arcade for souvenirs and dinner."
+          "note": "Browse S-PAL Sendai, PARCO, AER, Mont-bell & Clis Road arcade for souvenirs and dinner.",
+          "placeId": "sendai-station"
         }
       ]
     },
@@ -297,7 +299,8 @@ window.TRIP_HUB_DATA = {
           "time": "07:00",
           "period": "Morning",
           "title": "Breakfast at Sendai Asaichi Market",
-          "note": "Enjoy fresh seafood bowls, warm snacks & local produce at Sendai Morning Market."
+          "note": "Enjoy fresh seafood bowls, warm snacks & local produce at Sendai Morning Market (3-min walk from Hotel Keihan).",
+          "placeId": "sendai-station"
         },
         {
           "time": "09:00",

@@ -140,8 +140,8 @@ window.TRIP_HUB_DATA = {
         {
           "time": "13:00",
           "period": "Afternoon",
-          "title": "Pick Up Ski Gear at Salomon Station Zao & Lift Pass",
-          "note": "Pick up pre-booked ski & wear sets at Salomon Station Zao (Central Station) and buy Lift IC pass."
+          "title": "Pick Up Ski Gear (Salomon Zao) & Exchange Lift Pass",
+          "note": "Pick up pre-booked ski & wear sets at Salomon Station Zao (Central Station) and redeem your WAmazing 2-Day Lift Pass at a Zao ticket counter."
         },
         {
           "time": "14:30",
@@ -672,7 +672,7 @@ window.TRIP_HUB_DATA = {
       "title": "Salomon Station Zao — Ski & Wear Rental",
       "date": "Jan 1 – Jan 2, 2027 • Central Station",
       "status": "Booked",
-      "detail": "Pre-booked ski & wear rental for Guest 1 (keep Booking Ref in Email / Phone Notes). Buy Lift IC pass on-site at the base station.",
+      "detail": "Pre-booked ski & wear rental for Guest 1 (keep Booking Ref in Email / Phone Notes).",
       "specs": [
         { "label": "Confirmed Total", "value": "¥18,525 (Ski Set ¥13,100 + Wear Set ¥8,000, discounted)" },
         { "label": "Pickup", "value": "Jan 1, 2027 • Central Station (Salomon Station Zao)" },
@@ -682,6 +682,22 @@ window.TRIP_HUB_DATA = {
       ],
       "mapsUrl": "https://maps.google.com/?q=Salomon+Station+Zao+Central+Station+Yamagata",
       "mapsLabel": "Open Rental Shop Map ↗"
+    },
+    {
+      "category": "Ski Lift Pass",
+      "tab": "Ski & Activities",
+      "title": "Zao Onsen 2-Day Ski Lift Pass (WAmazing Snow)",
+      "date": "Jan 1 – Jan 2, 2027 • 2-Day Pass",
+      "status": "Booked",
+      "detail": "Pre-booked via WAmazing Snow. Open My Orders while logged in to present your voucher at the exchange counter.",
+      "specs": [
+        { "label": "Ticket Type", "value": "2-Day Ski Lift Pass (Qty: 1)" },
+        { "label": "Valid Dates", "value": "Jan 1 – Jan 2, 2027" },
+        { "label": "Redemption", "value": "Redeemable at multiple ticket counters across Zao Onsen Ski Resort (e.g., Chuo / Sanroku / Base stations)" }
+      ],
+      "links": [
+        { "label": "Open WAmazing My Orders ↗", "url": "https://www.wamazing.com/snow/me/orders" }
+      ]
     },
     {
       "category": "Insurance & SOS",

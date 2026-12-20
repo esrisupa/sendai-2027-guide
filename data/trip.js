@@ -597,21 +597,21 @@ window.TRIP_HUB_DATA = {
   "flights": [
     {
       "leg": "Outbound 1 • VN618",
-      "route": "BKK (T2) → HAN (T2)",
+      "route": "BKK → HAN (T2)",
       "airline": "Vietnam Airlines • VN618",
       "date": "Dec 29, 2026",
       "depart": "19:00 BKK",
       "arrive": "20:55 HAN",
-      "terminal": "Bangkok Terminal 2 → Hanoi Terminal 2 • 3h 25m layover"
+      "terminal": "Bangkok Suvarnabhumi (Main Terminal, Check-in Row L) → Hanoi Terminal 2 (Intl) • 3h 25m layover"
     },
     {
       "leg": "Outbound 2 • VN310",
-      "route": "HAN → NRT (T1)",
+      "route": "HAN (T2) → NRT (T1)",
       "airline": "Vietnam Airlines • VN310",
       "date": "Dec 30, 2026",
       "depart": "00:20 HAN",
       "arrive": "07:00 NRT",
-      "terminal": "Arrives Tokyo Narita Terminal 1 • Head to ORIX Rent-A-Car at 08:30"
+      "terminal": "Hanoi Terminal 2 (Intl) → Tokyo Narita Terminal 1 (North Wing) • Head to ORIX Rent-A-Car at 08:30"
     },
     {
       "leg": "Return 1 • VN307",
@@ -620,18 +620,18 @@ window.TRIP_HUB_DATA = {
       "date": "Jan 9, 2027",
       "depart": "09:30 NRT",
       "arrive": "14:05 SGN",
-      "terminal": "Narita Terminal 1 → Ho Chi Minh Terminal 2 • 3h 00m layover",
+      "terminal": "Tokyo Narita Terminal 1 (North Wing) → Ho Chi Minh Terminal 2 (Intl) • 3h 00m layover",
       "docId": "narita-shuttle",
       "docLabel": "Hotel Shuttle Timetable →"
     },
     {
       "leg": "Return 2 • VN607",
-      "route": "SGN → BKK",
+      "route": "SGN (T2) → BKK",
       "airline": "Vietnam Airlines • VN607",
       "date": "Jan 9, 2027",
       "depart": "17:05 SGN",
       "arrive": "18:30 BKK",
-      "terminal": "Ho Chi Minh Terminal 2 → Bangkok Suvarnabhumi"
+      "terminal": "Ho Chi Minh Terminal 2 (Intl) → Bangkok Suvarnabhumi (Main Terminal)"
     }
   ],
   "bookings": [

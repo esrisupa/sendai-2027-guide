@@ -472,18 +472,24 @@ window.TRIP_HUB_DATA = {
       "title": "Return Flights (NRT → SGN → BKK)",
       "items": [
         {
-          "time": "06:30",
+          "time": "05:15",
           "period": "Morning",
-          "title": "Check-out & Hotel Shuttle to Narita T1",
-          "note": "Board the free shuttle at the hotel entrance to Terminal 1 (~10–15 min; departs 06:00, 06:30, 07:00).",
+          "title": "Check-out & Board 05:30 Shuttle to Narita T1",
+          "note": "Check out early and take the 05:30 free hotel shuttle from the entrance (~10–15 min to T1, arrives ~05:45; backup bus 06:00).",
           "docId": "narita-shuttle",
           "docLabel": "Shuttle Timetable & Map →"
+        },
+        {
+          "time": "06:00",
+          "period": "Morning",
+          "title": "Arrive at Narita Terminal 1 (North Wing)",
+          "note": "Arrive 3.5 hrs before departure for Vietnam Airlines VN307 check-in, security & breakfast."
         },
         {
           "time": "09:30",
           "period": "Morning",
           "title": "Depart Narita on VN307",
-          "note": "Fly NRT → Ho Chi Minh City (SGN T2, arrives 14:05) • 3h layover."
+          "note": "Fly NRT (T1 North Wing) → Ho Chi Minh City (SGN T2, arrives 14:05) • 3h layover."
         },
         {
           "time": "17:05",
@@ -583,7 +589,7 @@ window.TRIP_HUB_DATA = {
           "Terminal 3: No shuttle bus — take the terminal shuttle or walk to Terminal 2."
         ],
         "toAirport": [
-          "Board at the Hotel entrance (morning: 06:00, 06:30, 07:00)",
+          "Board at the Hotel entrance (early morning: 05:00, 05:30, 06:00, 06:30)",
           "Terminal 1: ~10–15 min • Terminal 2: ~3–5 min",
           "Terminal 3: No shuttle bus — take the terminal shuttle or walk from Terminal 2."
         ]
